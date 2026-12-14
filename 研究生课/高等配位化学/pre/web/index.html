@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用金属离子给分子“打死结”——化学拓扑学课堂演示</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230B192C'/%3E%3Cpath d='M32 14c10 0 16 8 11 17s-17 13-11 19 16-2 12-12-18-10-22 0 4 16 14 10' fill='none' stroke='%2314B8A6' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="deck-shell" id="deckShell">
+    <main class="slides-viewport" id="slidesViewport" aria-live="polite">
+
+      <!-- ================================================================
+           P01 · 封面（0:35）
+           ================================================================ -->
+      <section class="slide is-active" data-slide="1" data-title="用金属离子给分子“打死结”" data-section="一、为什么要打结" data-sec="35" data-cue="交代汇报主题：能否在分子尺度可控构筑结与互锁环，以及它们会带来什么性质。按五个部分展开：判据与困难、配位模板合成的五个关键问题、结构与手性验证、功能化与总结。">
+        <div class="slide-inner">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-course-line">《高等配位化学》课程前沿汇报</div>
+              <h1 class="hero-title">用金属离子<br />给分子“打死结”</h1>
+              <p class="hero-subtitle">配位模板、分子结与机械互锁结构</p>
+              <p class="hero-lead">
+                探讨能否在分子尺度上可控地形成结与互锁环，以及配位几何、配体场、反应动力学、金属有机催化与群论如何协同完成这一合成目标。
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" id="btnStartDeck">开始演示</button>
+                <button class="btn" id="btnHeroOverview">30 页目录</button>
+                <button class="btn" id="btnHeroRefs">参考文献（27 篇）</button>
+              </div>
+            </div>
+
+            <div class="stage-frame is-full-height">
+              <div class="stage-toolbar">
+                <span class="stage-label" id="heroSpecimenTitle">分子三叶结 Trefoil Knot (3<sub>1</sub>)</span>
+                <span class="stage-hint">拖动旋转观察</span>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasHero" aria-label="封面三维分子结交互模型"></canvas>
+              </div>
+              <div class="stage-footer">
+                <div class="seg-group" id="heroSpecimenTabs">
+                  <button class="seg-btn is-active" data-hero-type="trefoil">三叶结 3<sub>1</sub></button>
+                  <button class="seg-btn" data-hero-type="solomon">所罗门 4<sup>2</sup><sub>1</sub></button>
+                  <button class="seg-btn" data-hero-type="pentafoil">五叶结 5<sub>1</sub></button>
+                  <button class="seg-btn" data-hero-type="borromean">博罗梅奥 6<sup>3</sup><sub>2</sub></button>
+                </div>
+                <span id="heroSpecimenMeta">交叉数 <span class="math">c</span> = 3 ｜ 点群 <span class="math">D</span><sub>3</sub></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P02 · 自然界的拓扑：DNA 拓扑异构酶与打结蛋白（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="2" data-title="自然界的拓扑：DNA 与打结蛋白" data-section="一、为什么要打结" data-sec="45" data-cue="从生命体系切入：DNA II 型拓扑异构酶消耗 ATP 切开并重连双链、每次改变环绕数 ±2；约 1% 已解析蛋白主链打结（如 YibK），可提高热稳定性、抗蛋白酶解并刚性化活性口袋。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">一、为什么要给分子“打结” · 生物体系实例</div>
+              <h2 class="slide-title">自然界的分子拓扑：DNA 拓扑异构酶与打结蛋白</h2>
+              <p class="slide-subtitle">在人工合成之前，生物大分子已经广泛利用链的缠绕与解缠绕来调控结构与功能</p>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="6">[6]</cite><cite class="ref-tag" data-ref="11">[11]</cite></div>
+          </header>
+
+          <div class="slide-body layout-equal">
+            <div class="reading-prose" style="border-left:4px solid var(--accent-cobalt); display:flex; flex-direction:column; gap:14px;">
+              <h3 class="plate-title" style="margin:0;">DNA Ⅱ 型拓扑异构酶</h3>
+              <svg viewBox="0 0 420 116" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="DNA II 型拓扑异构酶切断、穿过并重连双链解开套连示意">
+                <ellipse cx="76" cy="54" rx="34" ry="26" fill="none" stroke="#134E9B" stroke-width="4.5"/>
+                <ellipse cx="114" cy="54" rx="34" ry="26" fill="none" stroke="#F7F8FA" stroke-width="9" stroke-dasharray="30 160"/>
+                <ellipse cx="114" cy="54" rx="34" ry="26" fill="none" stroke="#C85A17" stroke-width="4.5"/>
+                <path d="M 96 31 A 34 26 0 0 1 110 54" fill="none" stroke="#F7F8FA" stroke-width="9"/>
+                <path d="M 96 31 A 34 26 0 0 1 110 54" fill="none" stroke="#134E9B" stroke-width="4.5" stroke-linecap="round"/>
+                <text x="95" y="102" font-size="11.5" font-weight="700" fill="#52657A" text-anchor="middle">套连子代双链 DNA</text>
+
+                <line x1="162" y1="54" x2="254" y2="54" stroke="#0B192C" stroke-width="2"/>
+                <polygon points="260,54 250,48.5 250,59.5" fill="#0B192C"/>
+                <text x="209" y="42" font-size="11.5" font-weight="700" fill="#134E9B" text-anchor="middle">Topo II + ATP</text>
+                <text x="209" y="70" font-size="10.5" fill="#52657A" text-anchor="middle">切开 · 穿过 · 重连</text>
+                <text x="209" y="85" font-size="10.5" font-weight="600" fill="#134E9B" text-anchor="middle">ΔLk = ±2</text>
+
+                <ellipse cx="304" cy="54" rx="28" ry="24" fill="none" stroke="#134E9B" stroke-width="4.5"/>
+                <ellipse cx="372" cy="54" rx="28" ry="24" fill="none" stroke="#C85A17" stroke-width="4.5"/>
+                <text x="338" y="102" font-size="11.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">解开分离（0₁ + 0₁）</text>
+              </svg>
+              <p>环状双链 DNA 在复制与转录过程中不断积累超螺旋，子代环之间也可能相互套连。若不及时解除，细胞分裂时染色体将无法正常分离。</p>
+              <p><strong>Ⅱ 型拓扑异构酶（Topoisomerase II）</strong>以 ATP 水解供能，瞬时切断一条双链，让另一条完整双链穿过缺口后再重新连接，每完成一次循环使环绕数改变 <strong>&plusmn;2</strong>，从而在细胞内精确调控 DNA 的拓扑状态。</p>
+            </div>
+
+            <div class="reading-prose" style="border-left:4px solid var(--accent-teal); display:flex; flex-direction:column; gap:14px;">
+              <h3 class="plate-title" style="margin:0;">主链打结蛋白质</h3>
+              <svg viewBox="0 0 420 116" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="YibK 蛋白多肽主链形成深三叶结及内部活性口袋示意">
+                <path d="M 52 76 C 95 76 140 90 190.9 76.4" fill="none" stroke="#0D7A6F" stroke-width="4.6" stroke-linecap="round"/>
+                <path d="M 229.1 76.4 C 280 90 325 76 368 76" fill="none" stroke="#0D7A6F" stroke-width="4.6" stroke-linecap="round"/>
+                <path d="M 190.9,76.4 L 190.5,69.2 L 192.4,62.9 L 195.6,58.2 L 198.9,55.2 L 201.5,53.5 L 203.0,52.1 L 203.5,50.2 L 203.7,47.2 L 204.5,43.0 L 206.8,37.9 L 211.0,33.1 L 217.2,29.5 L 224.7,28.3 L 232.3,30.0 L 238.7,34.6 L 242.7,41.4 L 243.7,49.2 L 241.5,56.7 L 236.9,62.7 L 230.8,66.4 L 224.4,67.8 L 218.9,67.3 L 214.7,65.9 L 211.9,64.5 L 210.0,64.0 L 208.1,64.5 L 205.3,65.9 L 201.1,67.3 L 195.6,67.8 L 189.2,66.4 L 183.1,62.7 L 178.5,56.7 L 176.3,49.2 L 177.3,41.4 L 181.3,34.6 L 187.7,30.0 L 195.3,28.3 L 202.8,29.5 L 209.0,33.1 L 213.2,37.9 L 215.5,43.0 L 216.3,47.2 L 216.5,50.2 L 217.0,52.1 L 218.5,53.5 L 221.1,55.2 L 224.4,58.2 L 227.6,62.9 L 229.5,69.2 L 229.1,76.4" fill="none" stroke="#0D7A6F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 190.9,76.4 L 190.4,71.5 L 191.0,67.0 L 192.4,62.9 L 194.4,59.6 L 196.7,57.1 L 198.9,55.2 L 200.7,54.0" fill="none" stroke="#F7F8FA" stroke-width="8.5" stroke-linecap="round"/>
+                <path d="M 190.9,76.4 L 190.4,71.5 L 191.0,67.0 L 192.4,62.9 L 194.4,59.6 L 196.7,57.1 L 198.9,55.2 L 200.7,54.0" fill="none" stroke="#0D7A6F" stroke-width="4.6" stroke-linecap="round"/>
+                <path d="M 243.4,44.0 L 243.7,49.2 L 242.6,54.3 L 240.2,58.9 L 236.9,62.7 L 232.9,65.4 L 228.6,67.1 L 224.4,67.8 L 220.6,67.6 L 217.3,66.9 L 214.7,65.9 L 212.7,64.9" fill="none" stroke="#F7F8FA" stroke-width="8.5" stroke-linecap="round"/>
+                <path d="M 243.4,44.0 L 243.7,49.2 L 242.6,54.3 L 240.2,58.9 L 236.9,62.7 L 232.9,65.4 L 228.6,67.1 L 224.4,67.8 L 220.6,67.6 L 217.3,66.9 L 214.7,65.9 L 212.7,64.9" fill="none" stroke="#0D7A6F" stroke-width="4.6" stroke-linecap="round"/>
+                <path d="M 183.2,32.8 L 187.7,30.0 L 192.7,28.5 L 197.9,28.4 L 202.8,29.5 L 207.1,31.7 L 210.6,34.6 L 213.2,37.9 L 214.9,41.3 L 215.9,44.5 L 216.3,47.2 L 216.4,49.3" fill="none" stroke="#F7F8FA" stroke-width="8.5" stroke-linecap="round"/>
+                <path d="M 183.2,32.8 L 187.7,30.0 L 192.7,28.5 L 197.9,28.4 L 202.8,29.5 L 207.1,31.7 L 210.6,34.6 L 213.2,37.9 L 214.9,41.3 L 215.9,44.5 L 216.3,47.2 L 216.4,49.3" fill="none" stroke="#0D7A6F" stroke-width="4.6" stroke-linecap="round"/>
+                <circle cx="210" cy="51" r="9.5" fill="#FDF0E6" stroke="#C85A17" stroke-width="2" stroke-dasharray="3 2"/>
+                <circle cx="52" cy="76" r="4.5" fill="#134E9B"/>
+                <circle cx="368" cy="76" r="4.5" fill="#C85A17"/>
+                <text x="52" y="62" font-size="11.5" font-weight="700" fill="#134E9B" text-anchor="middle">N-端</text>
+                <text x="368" y="62" font-size="11.5" font-weight="700" fill="#C85A17" text-anchor="middle">C-端</text>
+                <text x="210" y="102" font-size="11.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">深三叶结（3₁）核心 · 橙圈为刚性化活性口袋（如 YibK）</text>
+              </svg>
+              <p>结构数据库统计表明，已解析的天然蛋白质中约有 <strong>1%</strong> 的多肽主链含非平凡结，涵盖三叶结（3<sub>1</sub>）、八字结（4<sub>1</sub>）与五叶结（5<sub>2</sub>）等类型。</p>
+              <p>例如 tRNA 甲基转移酶 <strong>YibK</strong> 的活性位点位于一个深三叶结内部。现有实验支持的两项主要意义是：提高主链的<strong>热稳定性与抗蛋白酶解能力</strong>，以及使活性口袋的空间位置更加刚性。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P03 · 拓扑异构体与拓扑对映体（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="3" data-title="拓扑异构体与拓扑对映体" data-section="一、为什么要打结" data-sec="40" data-cue="串联 1736 欧拉、1893 维尔纳与 1961 Frisch & Wasserman 三条线索，拖动 3D 模型对比 0₁ 与 3₁，再点击切换 Λ/Δ 拓扑对映体。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">一、为什么要给分子“打结” · 化学拓扑学判据</div>
+              <h2 class="slide-title">拓扑异构体与拓扑对映体</h2>
+              <p class="slide-subtitle">1736 年欧拉确立拓扑学，1893 年维尔纳提出配位空间指向，1961 年 Frisch 与 Wasserman 将二者引入分子分类</p>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="1">[1]</cite><cite class="ref-tag" data-ref="6">[6]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-45">
+            <div class="col-stack">
+              <div class="plate plate-cobalt">
+                <h3 class="plate-title">拓扑异构体</h3>
+                <p>普通圆环（<strong>0<sub>1</sub></strong>，c = 0）与三叶结（<strong>3<sub>1</sub></strong>，c = 3）的原子组成和键连接图完全相同，但在<strong>不剪断共价键、不允许链穿过自身</strong>的前提下无法相互转化。</p>
+                <p>同理，两个独立大环与相互套连的 <strong>[2]索烃（2<sup>2</sup><sub>1</sub>）</strong> 互为拓扑异构体。</p>
+              </div>
+
+              <div class="plate plate-crimson">
+                <h3 class="plate-title">拓扑对映体</h3>
+                <p>左手三叶结（<strong>&Lambda;-3<sub>1</sub></strong>）与右手三叶结（<strong>&Delta;-3<sub>1</sub></strong>）互为镜像且无法重合。这类手性来源于链的缠绕方式，可以在没有任何手性碳的分子上出现。</p>
+              </div>
+            </div>
+
+            <div class="stage-frame">
+              <div class="stage-toolbar">
+                <div class="seg-group" id="conceptModeBtns">
+                  <button class="seg-btn is-active" data-cmode="unknot-vs-trefoil">拓扑异构：0<sub>1</sub> vs 3<sub>1</sub></button>
+                  <button class="seg-btn" data-cmode="trefoil-pair">拓扑对映：&Lambda;-3<sub>1</sub> vs &Delta;-3<sub>1</sub></button>
+                </div>
+                <span class="stage-hint">拖动旋转</span>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasConcept" aria-label="拓扑异构体与拓扑对映体三维对比"></canvas>
+              </div>
+              <div class="stage-footer">
+                <span id="conceptFoot">左：普通圆环 0<sub>1</sub>（c = 0）；右：三叶结 3<sub>1</sub>（c = 3）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P04 · 本专题涉及的七类拓扑（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="4" data-title="本专题涉及的七类拓扑" data-section="一、为什么要打结" data-sec="40" data-cue="逐一点选上方 7 个标本：从 0₁、2²₁、3₁、4²₁、5₁、8₁₉ 到 6³₂，重点介绍博罗梅奥环任意两环 Lk = 0、去掉任一环其余即自由的 Brunnian 性质。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">一、为什么要给分子“打结” · 研究对象概览</div>
+              <h2 class="slide-title">本专题涉及的七类分子拓扑（0<sub>1</sub> → 6<sup>3</sup><sub>2</sub>）</h2>
+            </div>
+            <div class="slide-header-meta">点击上方标本旋转观察</div>
+          </header>
+
+          <div class="slide-body layout-single">
+            <div class="stage-frame is-full-height">
+              <div class="zoo-grid-bar" id="zooSelector">
+                <button class="zoo-chip is-active" data-zoo="unknot">
+                  <span class="zoo-chip-name">普通圆环 0<sub>1</sub></span>
+                  <span class="zoo-chip-meta">c = 0 ｜ 常见副产物</span>
+                </button>
+                <button class="zoo-chip" data-zoo="catenane">
+                  <span class="zoo-chip-name">[2]索烃 2<sup>2</sup><sub>1</sub></span>
+                  <span class="zoo-chip-meta">c = 2 ｜ |Lk| = 1</span>
+                </button>
+                <button class="zoo-chip" data-zoo="trefoil">
+                  <span class="zoo-chip-name">三叶结 3<sub>1</sub></span>
+                  <span class="zoo-chip-meta">c = 3 ｜ D<sub>3</sub> 点群</span>
+                </button>
+                <button class="zoo-chip" data-zoo="solomon">
+                  <span class="zoo-chip-name">所罗门 4<sup>2</sup><sub>1</sub></span>
+                  <span class="zoo-chip-meta">c = 4 ｜ |Lk| = 2</span>
+                </button>
+                <button class="zoo-chip" data-zoo="pentafoil">
+                  <span class="zoo-chip-name">五叶结 5<sub>1</sub></span>
+                  <span class="zoo-chip-meta">c = 5 ｜ D<sub>5</sub> 点群</span>
+                </button>
+                <button class="zoo-chip" data-zoo="knot819">
+                  <span class="zoo-chip-name">八交叉 8<sub>19</sub></span>
+                  <span class="zoo-chip-meta">c = 8 ｜ 三股编织</span>
+                </button>
+                <button class="zoo-chip" data-zoo="borromean">
+                  <span class="zoo-chip-name">博罗梅奥 6<sup>3</sup><sub>2</sub></span>
+                  <span class="zoo-chip-meta">两两 Lk = 0 ｜ Brunnian</span>
+                </button>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasZoo" aria-label="交互式化学拓扑图谱"></canvas>
+              </div>
+              <div class="stage-footer">
+                <span id="zooDesc"><strong>普通圆环 Unknot (0<sub>1</sub>)</strong>：交叉数 c = 0，长链直接关环的常见产物，也是合成结类分子时的主要副产物。</span>
+                <span class="stage-hint">鼠标拖动旋转</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P05 · 随机碰撞的困境（0:50）
+           ================================================================ -->
+      <section class="slide" data-slide="5" data-title="随机碰撞的困境与模板的热力学作用" data-section="一、为什么要打结" data-sec="50" data-cue="回顾 1960 Wasserman 统计穿环与 2023 Leigh 复核（0.07% / 分离 0.03%），从自由能分解 ΔG = ΔH − TΔS 说明构象熵损失达数十 kJ·mol⁻¹，必须以配位成键焓补偿。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">一、为什么要给分子“打结” · 合成困难的热力学来源</div>
+              <h2 class="slide-title">随机碰撞的困境：从统计穿环（0.07%）到配位模板</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="1">[1]</cite><cite class="ref-tag" data-ref="13">[13]</cite><cite class="ref-tag" data-ref="25">[25]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-45">
+            <div class="col-stack">
+              <div class="metric-grid">
+                <div class="metric-box">
+                  <div class="metric-label">纯有机统计穿环（2023 复核）</div>
+                  <div class="metric-val" style="color:var(--accent-crimson);">0.07%</div>
+                  <div class="metric-sub">丹磺酰衍生化分离收率 0.03%</div>
+                </div>
+                <div class="metric-box" style="border-top-color:var(--accent-cobalt);">
+                  <div class="metric-label">金属配位模板法</div>
+                  <div class="metric-val" style="color:var(--accent-cobalt);">44%–90%</div>
+                  <div class="metric-sub">效率提升约三个数量级</div>
+                </div>
+              </div>
+
+              <div class="reading-prose" style="border-left:4px solid var(--accent-copper);">
+                <p><strong>实验回顾（1960 → 2023）</strong>：Wasserman 将 C<sub>34</sub> 双酯稀释于过量氘代 C<sub>34</sub> 环烷烃中进行钠促进酮醇缩合，当时仅能以柱分离后的红外 C–D 吸收作间接判断<cite class="ref-tag" data-ref="25">[25]</cite>。2023 年 Leigh 按原条件复现并以 HPLC-MS 定量，测得统计穿环产率为 <strong>0.07%</strong><cite class="ref-tag" data-ref="13">[13]</cite>。</p>
+                <p><strong>自由能分析</strong>：链端穿入大环空腔需放弃大量构象自由度，<strong>熵减造成能量上很不利</strong>（室温下 &minus;<span class="math">T&Delta;S</span> 可达数十 kJ&middot;mol<sup>&minus;1</sup>），而统计穿环过程本身没有形成新键的焓补偿。模板的作用正在于：<strong>几何上固定链段距离与取向，能量上以金属配位成键焓补偿构象熵损失</strong>。</p>
+              </div>
+            </div>
+
+            <div class="xrd-plate">
+              <div class="xrd-plate-head">
+                <span>1960 年 Wasserman 统计穿环合成路线</span>
+                <span style="color:var(--ink-muted); font-weight:500;">JACS 1960, 82, 4433</span>
+              </div>
+              <div class="xrd-plate-imgwrap is-tall">
+                <img src="assets/scheme_wasserman1960.svg" alt="Wasserman 1960 酮醇缩合统计法合成索烃反应路线" />
+              </div>
+              <div class="xrd-plate-cap">
+                长链双酯在熔融钠作用下于大环烷烃溶剂中发生分子内酮醇缩合，绝大多数分子自身成环，仅极小比例完成穿环互锁。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P06 · 合成中的五个关键问题（路线图）（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="6" data-title="合成路线图：配位模板的五个关键问题" data-section="二、配位模板合成" data-sec="40" data-cue="把合成过程分解为五个递进的配位化学问题：近 90° 交叉、保模板封口、18 组分三环纠错、多交叉与动力学权衡、无外部模板自组装。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、配位模板化学 · 合成问题分解</div>
+              <h2 class="slide-title">金属配位模板如何依次解决合成中的五个问题</h2>
+              <p class="slide-subtitle">从单次交叉到多组分纠错、动力学切换与无外部模板，按合成难点逐步推进</p>
+            </div>
+            <div class="slide-header-meta">P07 – P22 路线图</div>
+          </header>
+
+          <div class="slide-body layout-single" style="gap: 18px;">
+            <div class="roadmap-grid">
+              <div class="roadmap-card is-copper">
+                <div class="roadmap-step">问题一 · 精准交叉</div>
+                <h3 class="roadmap-q">如何使两条链形成接近 90&deg; 交叉？</h3>
+                <p class="roadmap-desc">需要由配体位阻与金属配位几何共同确定交叉角度，并抑制分子间副反应。</p>
+                <div class="roadmap-ans">2,9-二芳基菲绕啉 + Cu(I) <span class="nowrap">（P07–09）</span></div>
+              </div>
+
+              <div class="roadmap-card">
+                <div class="roadmap-step">问题二 · 温和封口</div>
+                <h3 class="roadmap-q">如何在不拆卸模板的前提下完成闭合？</h3>
+                <p class="roadmap-desc">碱性成醚条件苛刻、易破坏 Cu(I) 模板（总收率约 3%），需要温和的共价关环反应。</p>
+                <div class="roadmap-ans">Grubbs 钌卡宾 RCM <span class="nowrap">（P10）</span></div>
+              </div>
+
+              <div class="roadmap-card is-teal">
+                <div class="roadmap-step">问题三 · 多组分纠错</div>
+                <h3 class="roadmap-q">如何让 18 个组分拼成三环博罗梅奥环？</h3>
+                <p class="roadmap-desc">组分增多后一步出错即生成无规低聚物，组装阶段必须引入可逆纠错机制。</p>
+                <div class="roadmap-ans">Zn(II) + 可逆亚胺自组装 <span class="nowrap">（P11–13）</span></div>
+              </div>
+
+              <div class="roadmap-card is-indigo">
+                <div class="roadmap-step">问题四 · 多交叉与动力学</div>
+                <h3 class="roadmap-q">编织五叶结与八交叉结时，如何平衡刚性与纠错？</h3>
+                <p class="roadmap-desc">需要更硬的六配位/九配位骨架，并解决“前期需活泼、后期需惰性”的矛盾。</p>
+                <div class="roadmap-ans">低自旋 Fe(II)、Co 氧化态切换、Lu(III) <span class="nowrap">（P14–19）</span></div>
+              </div>
+
+              <div class="roadmap-card is-crimson">
+                <div class="roadmap-step">问题五 · 无外部模板</div>
+                <h3 class="roadmap-q">能否省去外部离子模板，实现可逆拓扑切换？</h3>
+                <p class="roadmap-desc">让金属本身作为刚性角节点进入大环，通过几何参数与 &pi;–&pi; 堆积直接自组装。</p>
+                <div class="roadmap-ans">半夹心 Cp*Ir/Rh 矩形 <span class="nowrap">（P20–21）</span></div>
+              </div>
+            </div>
+
+            <div class="plate" style="padding: 15px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <div style="font-size:16.5px; color:var(--ink-primary);"><strong>后续章节</strong>：完成上述合成策略讨论后，第三部分讨论<strong>手性判据与实验验证</strong>，第四部分讨论<strong>变构催化与编织材料</strong>。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P07 · 精准交叉：2,9-二芳基菲绕啉与 Cu(I) 模板（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="7" data-title="2,9-二芳基菲绕啉与 Cu(I) 模板" data-section="二、精准交叉" data-sec="45" data-cue="从配体与金属两侧分析：2,9-芳基空间屏蔽阻止平面四边形配位，迫使两配体与 3d¹⁰ Cu(I) 成近 90° 畸变四面体；同时点明螯合效应带来的熵增贡献。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、精准交叉 · 配体空间屏蔽与金属电子组态</div>
+              <h2 class="slide-title">2,9-二芳基菲绕啉与 Cu(I) 畸变四面体模板</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="2">[2]</cite><cite class="ref-tag" data-ref="9">[9]</cite></div>
+          </header>
+
+          <div class="slide-body layout-equal">
+            <div class="plate plate-copper" style="display:flex; flex-direction:column; gap:16px;">
+              <h3 class="plate-title" style="margin:0;">配体设计：2,9-二芳基-1,10-菲绕啉</h3>
+              <svg viewBox="0 0 380 166" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="2,9-二芳基-1,10-菲绕啉真实弯折菲骨架结构示意">
+                <!-- True angular 1,10-phenanthroline skeleton (flat-top central ring + 2 angled pyridine rings) -->
+                <polygon points="177,26 203,26 216,48.5 203,71 177,71 164,48.5" fill="#FFFFFF" stroke="#0B192C" stroke-width="2.1"/>
+                <polygon points="138,48.5 164,48.5 177,71 164,93.5 138,93.5 125,71" fill="#FFFFFF" stroke="#0B192C" stroke-width="2.1"/>
+                <polygon points="216,48.5 242,48.5 255,71 242,93.5 216,93.5 203,71" fill="#FFFFFF" stroke="#0B192C" stroke-width="2.1"/>
+                <!-- Aromatic double bonds -->
+                <line x1="180.5" y1="31.5" x2="199.5" y2="31.5" stroke="#0B192C" stroke-width="1.6"/>
+                <line x1="169" y1="49.5" x2="179" y2="66.8" stroke="#0B192C" stroke-width="1.6"/>
+                <line x1="211" y1="49.5" x2="201" y2="66.8" stroke="#0B192C" stroke-width="1.6"/>
+                <line x1="131.2" y1="71" x2="141.2" y2="53.7" stroke="#0B192C" stroke-width="1.6"/>
+                <line x1="141.5" y1="88" x2="157" y2="88" stroke="#0B192C" stroke-width="1.6"/>
+                <line x1="248.8" y1="71" x2="238.8" y2="53.7" stroke="#0B192C" stroke-width="1.6"/>
+                <line x1="223" y1="88" x2="238.5" y2="88" stroke="#0B192C" stroke-width="1.6"/>
+                <!-- Chelating N1 & N10 facing into the concave bite pocket -->
+                <circle cx="164" cy="93.5" r="9.5" fill="#134E9B"/>
+                <text x="164" y="97.5" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">N</text>
+                <circle cx="216" cy="93.5" r="9.5" fill="#134E9B"/>
+                <text x="216" y="97.5" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">N</text>
+                <!-- Dashed chelation vectors toward metal pocket -->
+                <line x1="171" y1="101" x2="184" y2="115" stroke="#134E9B" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+                <line x1="209" y1="101" x2="196" y2="115" stroke="#134E9B" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+                <circle cx="190" cy="120" r="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+                <text x="190" y="123.5" font-size="9.5" font-weight="700" fill="#B45309" text-anchor="middle">M</text>
+                <!-- 2,9-Aryl steric shielding groups -->
+                <line x1="138" y1="93.5" x2="105" y2="108" stroke="#C85A17" stroke-width="2.6"/>
+                <circle cx="88" cy="113" r="16.5" fill="#FDF0E6" stroke="#C85A17" stroke-width="2"/>
+                <text x="88" y="117" font-size="11.5" font-weight="700" fill="#C85A17" text-anchor="middle">Ar</text>
+                <text x="131" y="111" font-size="10" font-weight="700" fill="#52657A" text-anchor="middle">2</text>
+                <line x1="242" y1="93.5" x2="275" y2="108" stroke="#C85A17" stroke-width="2.6"/>
+                <circle cx="292" cy="113" r="16.5" fill="#FDF0E6" stroke="#C85A17" stroke-width="2"/>
+                <text x="292" y="117" font-size="11.5" font-weight="700" fill="#C85A17" text-anchor="middle">Ar</text>
+                <text x="249" y="111" font-size="10" font-weight="700" fill="#52657A" text-anchor="middle">9</text>
+                <text x="190" y="152" font-size="12.5" font-weight="700" fill="#C85A17" text-anchor="middle">2,9-芳基屏蔽螯合口袋；外端引入关环链段</text>
+              </svg>
+              <p>菲绕啉两个氮原子形成五元螯合环（螯合效应伴随平动熵增，稳定模板）；2,9-位芳基在配位平面两侧产生显著空间屏蔽，排斥平面四边形配位，同时提供外伸的衍生化位点。</p>
+            </div>
+
+            <div class="plate plate-cobalt" style="display:flex; flex-direction:column; gap:16px;">
+              <h3 class="plate-title" style="margin:0;">金属中心：Cu(I)（3d<sup>10</sup>）畸变四面体</h3>
+              <svg viewBox="0 0 380 166" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="Cu(I) 畸变四面体两个近正交菲绕啉配位平面透视示意">
+                <!-- Left ligand (horizontal tilted plane, cobalt blue) -->
+                <path d="M 46 82 C 58 64 88 58 122 68" fill="none" stroke="#93C5FD" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M 46 82 C 58 100 88 106 122 96" fill="none" stroke="#134E9B" stroke-width="6.5" stroke-linecap="round"/>
+                <!-- Back-left N to Cu (dashed perspective) -->
+                <line x1="126" y1="68" x2="170" y2="80" stroke="#134E9B" stroke-width="2" stroke-dasharray="4 3"/>
+                <!-- Front-left N to Cu (bold wedge) -->
+                <polygon points="124,98 172,86 168,81 122,92" fill="#134E9B"/>
+                <circle cx="122" cy="68" r="8" fill="#60A5FA" stroke="#134E9B" stroke-width="1.4"/>
+                <text x="122" y="71.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">N</text>
+                <circle cx="122" cy="95" r="8.5" fill="#134E9B"/>
+                <text x="122" y="98.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">N</text>
+                <text x="58" y="54" font-size="11.5" font-weight="700" fill="#134E9B" text-anchor="middle">配体 1（水平面）</text>
+
+                <!-- Right ligand (vertical plane ~90 deg orthogonal, copper orange) -->
+                <path d="M 278 46 C 300 60 300 104 278 118" fill="none" stroke="#C85A17" stroke-width="6" stroke-linecap="round"/>
+                <line x1="278" y1="46" x2="234" y2="54" stroke="#C85A17" stroke-width="5.5" stroke-linecap="round"/>
+                <line x1="278" y1="118" x2="234" y2="110" stroke="#C85A17" stroke-width="5.5" stroke-linecap="round"/>
+                <line x1="234" y1="54" x2="196" y2="78" stroke="#C85A17" stroke-width="2.4"/>
+                <line x1="234" y1="110" x2="196" y2="86" stroke="#C85A17" stroke-width="2.4"/>
+                <circle cx="234" cy="54" r="8.5" fill="#C85A17"/>
+                <text x="234" y="57.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">N</text>
+                <circle cx="234" cy="110" r="8.5" fill="#C85A17"/>
+                <text x="234" y="113.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">N</text>
+                <text x="316" y="42" font-size="11.5" font-weight="700" fill="#C85A17" text-anchor="middle">配体 2（垂直面）</text>
+
+                <!-- 90-degree dihedral indicator -->
+                <path d="M 164 46 A 26 26 0 0 1 196 42" fill="none" stroke="#0D7A6F" stroke-width="1.8"/>
+                <text x="182" y="34" font-size="12" font-weight="700" fill="#0D7A6F" text-anchor="middle">~90° 二面角</text>
+
+                <!-- Central Cu(I) sphere -->
+                <circle cx="182" cy="82" r="19" fill="#D97706" stroke="#78350F" stroke-width="1.8"/>
+                <text x="182" y="86.5" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Cu⁺</text>
+
+                <text x="190" y="152" font-size="12.5" font-weight="700" fill="#0B192C" text-anchor="middle">3d¹⁰（LFSE = 0）· 拟 D₂d 畸变四面体 · 成键焓补熵损失</text>
+              </svg>
+              <p>Cu(I) 为 3d<sup>10</sup> 全满组态，配体场稳定化能为零，几何构型由位阻决定，两条配体以近 <strong>90&deg; 二面角</strong>交叉。1983 年 Sauvage 以单核 Cu(I) 模板在高稀释条件下制得 [2]索烃，收率 <strong>42%</strong><cite class="ref-tag" data-ref="2">[2]</cite>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P08 · 精准交叉案例：Sauvage 三步合成三叶结（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="8" data-title="Sauvage 双核 Cu(I) 三步合成三叶结" data-section="二、精准交叉" data-sec="45" data-cue="点击「下一步」依次停在步骤 1、2、3：说明单核 Cu(I) 得 2 交叉 [2]索烃，双核 [Cu₂L₂]²⁺ 得 3 交叉前体；对比 1989 成醚（3%）与 1997 RCM（74%），再以 CN⁻ 脱铜。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、精准交叉 · 从单核 [2]索烃到双核三叶结</div>
+              <h2 class="slide-title">Sauvage 双核 Cu(I) 模板三步合成三叶结（1989 / 1997）</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="3">[3]</cite><cite class="ref-tag" data-ref="4">[4]</cite><cite class="ref-tag" data-ref="9">[9]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-45">
+            <div class="step-cards" id="sauvageSteps">
+              <button class="step-card is-active" data-sstep="1">
+                <div class="step-num">1</div>
+                <div>
+                  <div class="step-title">双核双螺旋预组装 [Cu<sub>2</sub>L<sub>2</sub>]<sup>2+</sup></div>
+                  <div class="step-body">单核 Cu(I) 仅产生 2 处交叉（[2]索烃）；串联 2 枚 Cu(I) 令两条链来回穿行，形成含 3 个半扭转的双核双螺旋前体。</div>
+                </div>
+              </button>
+              <button class="step-card" data-sstep="2">
+                <div class="step-num">2</div>
+                <div>
+                  <div class="step-title">高稀释关环：1989（3%）→ 1997（74%）</div>
+                  <div class="step-body">1989 年 Cs<sub>2</sub>CO<sub>3</sub> 碱性威廉姆森成醚关环总收率约 <strong>3%</strong><cite class="ref-tag" data-ref="3">[3]</cite>；1997 年改为末端烯烃并以 Grubbs 催化关环复分解，含铜闭环收率升至 <strong>74%</strong><cite class="ref-tag" data-ref="4">[4]</cite>。</div>
+                </div>
+              </button>
+              <button class="step-card" data-sstep="3">
+                <div class="step-num">3</div>
+                <div>
+                  <div class="step-title">CN<sup>&minus;</sup> 竞争配位脱铜</div>
+                  <div class="step-body">加入强配体 CN<sup>&minus;</sup> 生成稳定的 [Cu(CN)<sub>4</sub>]<sup>3&minus;</sup> 脱去铜模板，得到首个不含金属的纯有机分子三叶结（3<sub>1</sub>）。</div>
+                </div>
+              </button>
+            </div>
+
+            <div class="stage-frame">
+              <div class="stage-toolbar">
+                <span class="stage-label" id="sauvageStageLabel">步骤 1：双核双螺旋前体 [Cu₂L₂]²⁺</span>
+                <div class="seg-group">
+                  <button class="btn btn-sm" id="btnSauvagePrev">上一步</button>
+                  <button class="btn btn-sm btn-primary" id="btnSauvageNext">下一步</button>
+                </div>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasSauvage" aria-label="Sauvage 三叶结分步组装三维演示"></canvas>
+              </div>
+              <div class="stage-footer">
+                <span id="sauvageStageFoot">绿色端点为待闭合的链末端；点击“下一步”查看闭环与脱铜过程。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P09 · 单晶实景：脱铜 [2]索烃与双核铜(I) 三叶结（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="9" data-title="单晶实景：脱铜索烃与双核铜三叶结" data-section="二、精准交叉" data-sec="40" data-cue="展示 1985 年脱铜 [2]索烃与 1993 年双核铜三叶结的实测单晶结构，说明单晶衍射可直接给出原子坐标与每处交叉的上下关系，同时指出晶体构象未必等同于溶液优势构象。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、精准交叉 · 直接结构证据</div>
+              <h2 class="slide-title">单晶实景：脱铜 [2]索烃与双核铜(I) 分子三叶结</h2>
+            </div>
+            <div class="slide-header-meta">文献原晶体数据 <cite class="ref-tag" data-ref="2">[2]</cite><cite class="ref-tag" data-ref="3">[3]</cite><cite class="ref-tag" data-ref="9">[9]</cite></div>
+          </header>
+
+          <div class="slide-body layout-equal">
+            <div class="xrd-plate">
+              <div class="xrd-plate-head">
+                <span>脱铜后的纯有机 [2]索烃单晶结构</span>
+                <span style="color:var(--ink-muted); font-weight:500;">Chem. Commun. 1985, 244</span>
+              </div>
+              <div class="xrd-plate-imgwrap">
+                <img src="assets/xrd_catenane_sauvage1985.png" alt="Sauvage 1985 脱铜纯有机 [2]索烃单晶结构图" />
+              </div>
+              <div class="xrd-plate-cap">
+                脱除 Cu(I) 后，两个大环相互滑开，菲绕啉平面朝外翻转以减小氮孤对电子排斥，但两环仍处于不可分离的机械互锁状态。
+              </div>
+            </div>
+
+            <div class="xrd-plate">
+              <div class="xrd-plate-head">
+                <span>双核铜(I) 分子三叶结单晶结构</span>
+                <span style="color:var(--ink-muted); font-weight:500;">Rec. Trav. Chim. Pays-Bas 1993, 427</span>
+              </div>
+              <div class="xrd-plate-imgwrap">
+                <img src="assets/xrd_trefoil_sauvage1993.png" alt="Sauvage 1993 双核铜分子三叶结单晶结构图" />
+              </div>
+              <div class="xrd-plate-cap">
+                两枚绿色 Cu(I) 各被两组近乎垂直的菲绕啉氮以畸变四面体配位，外围聚醚链将两条螺旋的首尾共价闭合为单条三叶结。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P10 · 温和封口：Grubbs 钌卡宾与关环复分解（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="10" data-title="Grubbs 钌卡宾与关环复分解（RCM）" data-section="二、温和封口" data-sec="45" data-cue="解释 1997 年改进的关键在于把“闭合”与“保模板”分开：按 Chauvin [2+2] 机理放出气态乙烯促成熵增，高稀释抑制分子间聚合，且钌卡宾对吡啶/菲绕啉氮配体耐受。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、温和封口 · 把“共价闭合”与“维持模板”分开</div>
+              <h2 class="slide-title">Grubbs 钌卡宾与关环复分解（RCM）：收率从 3% 升至 74%</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="4">[4]</cite><cite class="ref-tag" data-ref="10">[10]</cite><cite class="ref-tag" data-ref="22">[22]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-55">
+            <div class="plate" style="display:flex; flex-direction:column; gap:12px;">
+              <h3 class="plate-title" style="margin:0;">Chauvin [2+2] 金属环丁烷催化循环</h3>
+              <svg viewBox="0 0 480 296" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="Grubbs 一代钌卡宾烯烃复分解关环催化循环与金属环丁烷结构图">
+                <circle cx="240" cy="148" r="46" fill="#FFFFFF" stroke="#D4DEE8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <text x="240" y="143" font-size="13" font-weight="700" fill="#134E9B" text-anchor="middle">Chauvin</text>
+                <text x="240" y="160" font-size="11.5" fill="#52657A" text-anchor="middle">[2+2] 催化循环</text>
+
+                <!-- Top: Grubbs I [Ru]=CH2 / [Ru]=CHR -->
+                <rect x="136" y="12" width="208" height="50" rx="4" fill="#E8F0FB" stroke="#134E9B" stroke-width="1.8"/>
+                <text x="240" y="33" font-size="13.5" font-weight="700" fill="#134E9B" text-anchor="middle">[Ru]=CHR（Grubbs 一代）</text>
+                <text x="240" y="51" font-size="11.5" fill="#223347" text-anchor="middle">[RuCl₂(=CHPh)(PCy₃)₂] 活化物种</text>
+
+                <!-- Right: Real 4-membered Metallacyclobutane I -->
+                <rect x="316" y="100" width="152" height="96" rx="4" fill="#FDF0E6" stroke="#C85A17" stroke-width="1.8"/>
+                <text x="392" y="117" font-size="12" font-weight="700" fill="#C85A17" text-anchor="middle">金属环丁烷 I（[2+2]）</text>
+                <rect x="364" y="131" width="52" height="36" fill="none" stroke="#C85A17" stroke-width="2"/>
+                <rect x="348" y="123" width="28" height="16" rx="2" fill="#FDF0E6"/>
+                <text x="362" y="135" font-size="11" font-weight="700" fill="#134E9B" text-anchor="middle">[Ru]</text>
+                <rect x="404" y="123" width="34" height="16" rx="2" fill="#FDF0E6"/>
+                <text x="421" y="135" font-size="10.5" font-weight="700" fill="#223347" text-anchor="middle">CHR</text>
+                <rect x="344" y="159" width="36" height="16" rx="2" fill="#FDF0E6"/>
+                <text x="362" y="171" font-size="10.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">CH(链)</text>
+                <rect x="404" y="159" width="32" height="16" rx="2" fill="#FDF0E6"/>
+                <text x="420" y="171" font-size="10.5" font-weight="700" fill="#223347" text-anchor="middle">CH₂</text>
+                <text x="392" y="189" font-size="10" fill="#52657A" text-anchor="middle">脱 RCH=CH₂ → [Ru]=CH(链)</text>
+
+                <!-- Bottom: Real 4-membered Metallacyclobutane II (intramolecular macrocycle closure) -->
+                <rect x="128" y="212" width="224" height="74" rx="4" fill="#E6F6F4" stroke="#0D7A6F" stroke-width="1.8"/>
+                <text x="240" y="229" font-size="12" font-weight="700" fill="#0D7A6F" text-anchor="middle">分子内关环 → 金属环丁烷 II</text>
+                <rect x="196" y="242" width="52" height="28" fill="none" stroke="#0D7A6F" stroke-width="2"/>
+                <path d="M 248 242 C 282 232 282 280 248 270" fill="none" stroke="#134E9B" stroke-width="2.4" stroke-dasharray="3 2"/>
+                <rect x="180" y="234" width="28" height="15" rx="2" fill="#E6F6F4"/>
+                <text x="194" y="245" font-size="11" font-weight="700" fill="#134E9B" text-anchor="middle">[Ru]</text>
+                <rect x="180" y="262" width="30" height="15" rx="2" fill="#E6F6F4"/>
+                <text x="195" y="273" font-size="10.5" font-weight="700" fill="#223347" text-anchor="middle">CH₂</text>
+                <rect x="234" y="234" width="26" height="15" rx="2" fill="#E6F6F4"/>
+                <text x="247" y="245" font-size="10.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">CH</text>
+                <rect x="234" y="262" width="26" height="15" rx="2" fill="#E6F6F4"/>
+                <text x="247" y="273" font-size="10.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">CH</text>
+                <text x="310" y="260" font-size="10.5" font-weight="700" fill="#134E9B" text-anchor="middle">闭环 C=C</text>
+
+                <!-- Left: Released gaseous ethylene & [Ru]=CH2 -->
+                <rect x="12" y="106" width="150" height="84" rx="4" fill="#FFFFFF" stroke="#0B192C" stroke-width="1.6"/>
+                <text x="87" y="131" font-size="12.5" font-weight="700" fill="#0B192C" text-anchor="middle">环消除再生 [Ru]=CH₂</text>
+                <text x="87" y="153" font-size="12" font-weight="700" fill="#0D7A6F" text-anchor="middle">放出 CH₂=CH₂ ↑</text>
+                <text x="87" y="175" font-size="11" fill="#52657A" text-anchor="middle">气态乙烯逸出 · 熵增驱动</text>
+
+                <!-- Curved catalytic arrows -->
+                <path d="M 348 40 Q 396 58 394 94" fill="none" stroke="#134E9B" stroke-width="2"/>
+                <polygon points="394,99 389,89 399,90" fill="#134E9B"/>
+                <text x="424" y="68" font-size="10.5" font-weight="700" fill="#134E9B" text-anchor="middle">+ 末端烯烃</text>
+                <path d="M 394 200 Q 388 238 358 248" fill="none" stroke="#C85A17" stroke-width="2"/>
+                <polygon points="353,249 363,252 361,242" fill="#C85A17"/>
+                <path d="M 124 248 Q 86 236 84 196" fill="none" stroke="#0D7A6F" stroke-width="2"/>
+                <polygon points="84,191 79,201 89,200" fill="#0D7A6F"/>
+                <text x="58" y="232" font-size="10.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">放出闭环产物</text>
+                <path d="M 86 102 Q 92 56 130 40" fill="none" stroke="#0B192C" stroke-width="2"/>
+                <polygon points="135,38 125,37 129,46" fill="#0B192C"/>
+              </svg>
+            </div>
+
+            <div class="col-stack">
+              <div class="plate plate-cobalt">
+                <h3 class="plate-title">对含氮配位模板的耐受性</h3>
+                <p>早期钼、钨卡宾易被 Lewis 碱配位而失活，且对空气和水敏感；第一代 <strong>Ru 卡宾</strong>对吡啶、菲绕啉等氮配体及 Cu(I)/Fe(II) 中心耐受，能在不拆卸模板的前提下完成闭合<cite class="ref-tag" data-ref="22">[22]</cite>。</p>
+              </div>
+              <div class="plate plate-teal">
+                <h3 class="plate-title">通用共价闭合策略</h3>
+                <ul class="key-list" style="margin:0;">
+                  <li><strong>推动平衡</strong>：气态乙烯逸出带来熵增，高稀释条件抑制分子间聚合，1997 年含铜三叶结闭环收率达 <strong>74%</strong><cite class="ref-tag" data-ref="4">[4]</cite>。</li>
+                  <li><strong>广泛适用</strong>：后续八交叉结、稀土三叶结以及 2016 年变构催化开关所用的五叶结均由此完成不可逆共价闭合<cite class="ref-tag" data-ref="8">[8]</cite><cite class="ref-tag" data-ref="10">[10]</cite><cite class="ref-tag" data-ref="26">[26]</cite>。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P11 · 多组分纠错：分子博罗梅奥环与断环验证（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="11" data-title="博罗梅奥环与断环验证" data-section="二、多组分纠错" data-sec="45" data-cue="点击「剪断红环」演示其余两环立即分离，再点「重新自组装」。说明多组分体系不能只看成对环绕数（两两 Lk = 0），而必须从整体拓扑判定。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、多组分纠错 · 机械互锁与 Brunnian 性质</div>
+              <h2 class="slide-title">分子博罗梅奥环（6<sup>3</sup><sub>2</sub>）：剪断任一环则其余分离</h2>
+            </div>
+            <div class="slide-header-meta">Stoddart, <em>Science</em> 2004 <cite class="ref-tag" data-ref="5">[5]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-55">
+            <div class="stage-frame">
+              <div class="stage-toolbar">
+                <span class="stage-label">交互验证：博罗梅奥环断环实验</span>
+                <div class="seg-group">
+                  <button class="btn btn-sm btn-danger" id="btnCutBorromean">剪断红环</button>
+                  <button class="btn btn-sm" id="btnResetBorromean">重新自组装</button>
+                </div>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasBorromean" aria-label="博罗梅奥环三维断环分离演示"></canvas>
+              </div>
+              <div class="stage-footer">
+                <div class="status-banner is-locked" id="borromeanStatus" style="width:100%;">
+                  三环互锁状态（[Zn<sub>6</sub>L<sub>3</sub>]<sup>12+</sup>）：任意两环之间环绕数 Lk = 0，但三环整体锁死。
+                </div>
+              </div>
+            </div>
+
+            <div class="col-stack">
+              <div class="metric-grid">
+                <div class="metric-box">
+                  <div class="metric-label">分子外径与内腔</div>
+                  <div class="metric-val">~2.5 nm</div>
+                  <div class="metric-sub">12 个氧原子围出 ~250 &Aring;<sup>3</sup> 空腔</div>
+                </div>
+                <div class="metric-box" style="border-top-color:var(--accent-cobalt);">
+                  <div class="metric-label">Zn(II) 配位环境</div>
+                  <div class="metric-val" style="color:var(--accent-cobalt);">畸变 N<sub>5</sub>O</div>
+                  <div class="metric-sub">三氟乙酸根氧补齐第六配位点</div>
+                </div>
+              </div>
+
+              <div class="plate plate-cobalt">
+                <h3 class="plate-title">几何特征与合成难点</h3>
+                <p>三个 66 元大环在三维空间呈<strong>互相正交的拉伸椭圆</strong>。单凭成对环绕数（两两 Lk = 0）无法将其与三个独立环区分，必须从整体判定。</p>
+                <p>该结构由 <strong>6 当量二胺 DAB + 6 当量二醛 DFP + 6 当量 Zn(II)</strong> 共 18 个组分构成，同时涉及 12 条共价键与 30 条 Zn–N 配位键，分步不可逆合成难以实现<cite class="ref-tag" data-ref="5">[5]</cite>。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P12 · 动态纠错：Zn(II) 与可逆亚胺的动态纠错（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="12" data-title="Zn(II) 与可逆亚胺动态纠错" data-section="二、多组分纠错" data-sec="45" data-cue="讲清两条可逆通道：酸催化可逆亚胺缩合（C=N）与 Zn(II) 毫秒级配位交换（水交换速率 10⁷–10⁸ s⁻¹），对比为什么选 Zn(II) 而不选 Cu(I)，并说明热力学纠错漏斗。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、多组分纠错 · 动态共价化学与热力学自组装</div>
+              <h2 class="slide-title">18 组分一锅组装：Zn(II) 与可逆亚胺的动态纠错</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="5">[5]</cite><cite class="ref-tag" data-ref="14">[14]</cite></div>
+          </header>
+
+          <div class="slide-body layout-equal">
+            <div class="plate plate-cobalt" style="display:flex; flex-direction:column; gap:14px;">
+              <h3 class="plate-title" style="margin:0;">双通道可逆：亚胺缩合与 Zn–N 配位交换</h3>
+              <svg viewBox="0 0 420 142" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="吡啶二甲亚胺配体与 Zn(II) 动态可逆纠错示意图">
+                <polygon points="62,32 84,22 106,32 106,56 84,68 62,56" fill="#FFFFFF" stroke="#134E9B" stroke-width="2.2"/>
+                <line x1="68" y1="35" x2="68" y2="53" stroke="#134E9B" stroke-width="1.6"/>
+                <line x1="84" y1="28.5" x2="100" y2="36" stroke="#134E9B" stroke-width="1.6"/>
+                <line x1="100" y1="53" x2="88" y2="60" stroke="#134E9B" stroke-width="1.6"/>
+                <circle cx="84" cy="66" r="7.5" fill="#134E9B"/>
+                <text x="84" y="70" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">N</text>
+                <line x1="62" y1="56" x2="26" y2="76" stroke="#0D7A6F" stroke-width="2.4"/>
+                <line x1="106" y1="56" x2="142" y2="76" stroke="#0D7A6F" stroke-width="2.4"/>
+                <text x="34" y="96" font-size="11.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">–CH=N–</text>
+                <text x="134" y="96" font-size="11.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">–CH=N–</text>
+                <text x="84" y="124" font-size="12" font-weight="700" fill="#134E9B" text-anchor="middle">吡啶二甲亚胺三齿单元 (N₃)</text>
+
+                <line x1="176" y1="58" x2="244" y2="58" stroke="#134E9B" stroke-width="2.2"/>
+                <polygon points="250,58 240,52 240,64" fill="#134E9B"/>
+                <line x1="250" y1="74" x2="182" y2="74" stroke="#64748B" stroke-width="1.8"/>
+                <polygon points="176,74 186,68 186,80" fill="#64748B"/>
+                <text x="213" y="45" font-size="12" font-weight="700" fill="#134E9B" text-anchor="middle">cat. TFA</text>
+                <text x="213" y="97" font-size="11.5" fill="#52657A" text-anchor="middle">可逆断裂重组</text>
+
+                <rect x="262" y="24" width="144" height="86" rx="4" fill="#E8F0FB" stroke="#134E9B" stroke-width="2"/>
+                <text x="334" y="54" font-size="14.5" font-weight="700" fill="#134E9B" text-anchor="middle">Zn²⁺（3d¹⁰）</text>
+                <text x="334" y="77" font-size="12.5" fill="#223347" text-anchor="middle">水交换 ~10⁷–10⁸ s⁻¹</text>
+                <text x="334" y="97" font-size="12" fill="#52657A" text-anchor="middle">价态稳定 · 畸变 N₅O</text>
+              </svg>
+              <ul class="key-list" style="margin:0;">
+                <li><strong>为何选 Zn(II) 而非 Cu(I)</strong>：二者同为 3d<sup>10</sup>，但 Cu(I) 遇酸易氧化且偏爱四配位；Zn(II) 价态稳定、可采取畸变六配位 <strong>N<sub>5</sub>O</strong>，配位交换在毫秒至秒级完成。</li>
+                <li><strong>亚胺键的两面性</strong>：催化量 TFA 下 C=N 键可逆缩合与水解，组装时利于纠错，但在脱除金属后需转化为不可逆键以防止解体。</li>
+              </ul>
+            </div>
+
+            <div class="plate plate-teal" style="display:flex; flex-direction:column; gap:14px;">
+              <h3 class="plate-title" style="margin:0;">热力学势阱与平衡富集</h3>
+              <svg viewBox="0 0 460 170" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="18 组分热力学纠错漏斗图">
+                <line x1="36" y1="152" x2="36" y2="16" stroke="#64748B" stroke-width="1.5"/>
+                <polygon points="36,10 31.5,20 40.5,20" fill="#64748B"/>
+                <text x="18" y="84" font-size="12" fill="#52657A" text-anchor="middle" transform="rotate(-90 18 84)">自由能 G</text>
+                <path d="M 68 30 Q 120 72 148 58 Q 176 44 208 114 Q 244 150 280 114 Q 312 44 340 58 Q 368 72 420 30" fill="none" stroke="#0B192C" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="148" cy="58" r="5" fill="#FFFFFF" stroke="#C85A17" stroke-width="2"/>
+                <circle cx="340" cy="58" r="5" fill="#FFFFFF" stroke="#C85A17" stroke-width="2"/>
+                <circle cx="244" cy="133" r="6.5" fill="#0D7A6F"/>
+                <text x="156" y="32" font-size="12" font-weight="600" fill="#C85A17" text-anchor="middle">错配低聚物（解离重排）</text>
+                <text x="336" y="32" font-size="12" font-weight="600" fill="#C85A17" text-anchor="middle">亚稳中间体（继续交换）</text>
+                <text x="244" y="159" font-size="12.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">[Zn₆L₃]¹²⁺ 博罗梅奥环（配位饱和 + π–π 堆积）</text>
+              </svg>
+              <p>两条可逆通道叠加，使体系能够遍历中间体并沿自由能降低方向自发富集。<sup>1</sup>H NMR 显示，18 组分一锅回流后 <strong>[Zn<sub>6</sub>L<sub>3</sub>]<sup>12+</sup> 的溶液平衡占比约 90%</strong><cite class="ref-tag" data-ref="5">[5]</cite>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P13 · 单晶结构与 2005 年还原定型（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="13" data-title="单晶结构与 2005 年还原脱锌定型" data-section="二、多组分纠错" data-sec="40" data-cue="结合 2004 Science 单晶图说明 N₅O 配位球（联吡啶 N₂ + 亚胺吡啶 N₃ + 三氟乙酸根 O）和 ESI-MS 3+/4+/5+ 价态；交代 2005 年 NaBH₄ 还原亚胺为仲胺并脱锌，将可逆连接转为不可逆连接。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、多组分纠错 · 单晶验证与共价定型</div>
+              <h2 class="slide-title">博罗梅奥环单晶结构与 2005 年还原定型</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="5">[5]</cite><cite class="ref-tag" data-ref="16">[16]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-45">
+            <div class="xrd-plate">
+              <div class="xrd-plate-head">
+                <span>Borromeate [Zn₆L₃]¹²⁺ 实测单晶结构</span>
+                <span style="color:var(--ink-muted); font-weight:500;">Science 2004, 304, 1308</span>
+              </div>
+              <div class="xrd-plate-imgwrap is-tall">
+                <img src="assets/xrd_borromean_stoddart2004.jpg" alt="Stoddart 2004 分子博罗梅奥环单晶 X 射线衍射结构图" />
+              </div>
+              <div class="xrd-plate-cap">
+                红、绿、蓝三条 66 元大环互相正交穿插，6 枚灰色球体为畸变六配位 Zn(II) 中心，围出约 250 &Aring;³ 中心空腔。
+              </div>
+            </div>
+
+            <div class="col-stack">
+              <div class="metric-grid">
+                <div class="metric-box" style="border-top-color:var(--accent-cobalt);">
+                  <div class="metric-label">溶液平衡占比（¹H NMR）</div>
+                  <div class="metric-val" style="color:var(--accent-cobalt);">~90%</div>
+                  <div class="metric-sub">18 组分一锅动态组装</div>
+                </div>
+                <div class="metric-box" style="border-top-color:var(--accent-teal);">
+                  <div class="metric-label">ESI-MS 多电荷峰包</div>
+                  <div class="metric-val" style="color:var(--accent-teal);">3+ / 4+ / 5+</div>
+                  <div class="metric-sub">完整三环骨架在气相保持</div>
+                </div>
+              </div>
+
+              <div class="reading-prose" style="border-left:4px solid var(--accent-teal);">
+                <p><strong>配位环境细节</strong>：单晶证实每枚 Zn(II) 为畸变六配位 <strong>N<sub>5</sub>O</strong>，其中 2 个氮来自联吡啶、3 个氮来自亚胺吡啶，第 6 个位点由三氟乙酸根（CF<sub>3</sub>COO<sup>&minus;</sup>）的氧原子补齐<cite class="ref-tag" data-ref="5">[5]</cite>。</p>
+                <p><strong>2005 年还原定型</strong>：由于亚胺键在脱金属后遇水易水解，Peters 与 Stoddart 用 <strong>NaBH<sub>4</sub></strong> 将 12 条亚胺键还原为稳定的仲胺（C–NH）并脱除全部 Zn<sup>2+</sup>，分离出不含金属的中性纯有机博罗梅奥环 <strong>Borromeand</strong><cite class="ref-tag" data-ref="16">[16]</cite>。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P14 · 多交叉与动力学：低自旋 Fe(II) 与配体场稳定化能（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="14" data-title="低自旋 Fe(II) 与配体场稳定化能" data-section="二、多交叉与动力学" data-sec="45" data-cue="把 Δo/P 滑块从 0.70 拖至 1.35：高自旋 t₂g⁴eg²（−0.4Δo）反键电子削弱配位键，低自旋 t₂g⁶（−2.4Δo）清空反键轨道；净增益 −2.0Δo + 2P 在 Δo > P 时为负，使强场联吡啶/亚胺吡啶骨架高度刚性。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、多交叉与动力学 · 六配位八面体骨架的电子结构基础</div>
+              <h2 class="slide-title">低自旋 Fe(II)（3d<sup>6</sup>）与配体场稳定化能</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="7">[7]</cite><cite class="ref-tag" data-ref="10">[10]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-45">
+            <div class="col-stack">
+              <div class="formula-hero">
+                <span class="math">E</span><sub>LS</sub> &minus; <span class="math">E</span><sub>HS</sub> = (&minus;2.4<span class="math">&Delta;</span><sub>o</sub>) &minus; (&minus;0.4<span class="math">&Delta;</span><sub>o</sub>) + 2<span class="math">P</span> = <strong>&minus;2.0<span class="math">&Delta;</span><sub>o</sub> + 2<span class="math">P</span></strong>
+              </div>
+
+              <div class="plate">
+                <ul class="key-list" style="margin:0;">
+                  <li><strong>弱场高自旋（&Delta;<sub>o</sub> &lt; P）</strong>：排布为 <span class="math">t</span><sub>2g</sub><sup>4</sup><span class="math">e</span><sub>g</sub><sup>2</sup>（&minus;0.4<span class="math">&Delta;</span><sub>o</sub>），2 个电子占据反键 <span class="math">e</span><sub>g</sub> 轨道，金属–配体键被削弱、动力学上偏活泼。</li>
+                  <li><strong>强场低自旋（&Delta;<sub>o</sub> &gt; P）</strong>：联吡啶与亚胺吡啶使电子全部进入 <span class="math">t</span><sub>2g</sub><sup>6</sup>（&minus;2.4<span class="math">&Delta;</span><sub>o</sub>），反键轨道清空、键长缩短。</li>
+                  <li><strong>多交叉骨架前提</strong>：低自旋态在能量上更有利且配位八面体刚性显著提高，适合构筑五叶结与八交叉结。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lfse-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong style="font-size:17px; color:var(--ink-primary);">调节配体场强 <span class="math">&Delta;</span><sub>o</sub> / <span class="math">P</span></strong>
+                <span class="lfse-badge is-ls" id="lfseStateBadge">低自旋态 t₂g⁶ eg⁰</span>
+              </div>
+
+              <div class="lfse-slider-row">
+                <span style="font-size:14.5px; color:var(--ink-muted); white-space:nowrap;">弱场</span>
+                <input type="range" id="lfseSlider" min="0.55" max="1.65" step="0.01" value="1.35" aria-label="配体场分裂能与成对能比值" />
+                <span style="font-size:14.5px; color:var(--ink-muted); white-space:nowrap;">强场联吡啶</span>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; font-size:14.5px; color:var(--ink-muted);">
+                <span>自旋切换临界点：<span class="math">&Delta;</span><sub>o</sub> / <span class="math">P</span> = 1.00</span>
+                <span>当前值：<strong id="lfseRatioVal" style="color:var(--ink-primary);">1.35</strong></span>
+              </div>
+
+              <svg id="lfseSvg" viewBox="0 0 460 226" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="3d6 八面体场能级分裂图"></svg>
+
+              <div id="lfseInsight" style="font-size:15.5px; color:var(--ink-body); line-height:1.58;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P15 · 多交叉案例：五叶结与中心 Cl⁻ 双模板（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="15" data-title="五叶结与中心 Cl⁻ 双模板" data-section="二、多交叉与动力学" data-sec="45" data-cue="切换中心阴离子 Cl⁻ 与 PF₆⁻/CF₃SO₃⁻：5 枚 Fe(II) 固定交叉几何，半径 ~1.8 Å 的 Cl⁻ 以 10 条 C–H···Cl⁻ 氢键向内拉拢；补充 2019 年闭环五叶结交换半衰期 > 60 天。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、多交叉与动力学 · 阳离子外撑与阴离子内拉协同</div>
+              <h2 class="slide-title">分子五叶结（5<sub>1</sub>）：5 枚 Fe(II) 与中心 Cl<sup>&minus;</sup> 双模板</h2>
+            </div>
+            <div class="slide-header-meta">Ayme &amp; Leigh, <em>Nat. Chem.</em> 2012 <cite class="ref-tag" data-ref="7">[7]</cite><cite class="ref-tag" data-ref="14">[14]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-45">
+            <div class="col-stack">
+              <div class="metric-grid">
+                <div class="metric-box" style="border-top-color:var(--accent-teal);">
+                  <div class="metric-label">分离收率与组成</div>
+                  <div class="metric-val" style="color:var(--accent-teal);">44%</div>
+                  <div class="metric-sub">[Fe<sub>5</sub>L<sub>5</sub>Cl](PF<sub>6</sub>)<sub>9</sub> ｜ 交换 t<sub>1/2</sub> &gt; 60 天</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">单环主链与氢键</div>
+                  <div class="metric-val">160 原子</div>
+                  <div class="metric-sub">10 条 C–H<span class="hbond">···</span>Cl<sup>&minus;</sup>（2.6–2.9 &Aring;）</div>
+                </div>
+              </div>
+
+              <div class="plate plate-teal">
+                <h3 class="plate-title">中心阴离子对照测试</h3>
+                <div class="seg-group" id="anionTestBtns" style="margin-bottom:14px;">
+                  <button class="seg-btn is-active" data-anion="cl">Cl<sup>&minus;</sup>（离子半径 ~1.8 &Aring;）</button>
+                  <button class="seg-btn" data-anion="pf6">PF<sub>6</sub><sup>&minus;</sup> / CF<sub>3</sub>SO<sub>3</sub><sup>&minus;</sup></button>
+                </div>
+                <div class="status-banner is-pass" id="anionResultBox">
+                  <strong>成功闭合五叶结</strong>：5 枚低自旋 Fe(II) 固定五边形顶点交叉，中心 Cl<sup>&minus;</sup> 以 10 条 C–H<span class="hbond">···</span>Cl<sup>&minus;</sup> 氢键提供向内牵引力，使链端相遇闭合。
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-frame">
+              <div class="stage-toolbar">
+                <span class="stage-label">分子五叶结 Pentafoil Knot (5<sub>1</sub>)</span>
+                <span class="stage-hint">拖动旋转观察</span>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasPentafoil" aria-label="分子五叶结三维阴离子双模板模型"></canvas>
+              </div>
+              <div class="stage-footer">
+                <span id="pentafoilFoot">橙球：5 枚低自旋 Fe(II)；绿球：中心 Cl<sup>&minus;</sup> 与 10 条氢键。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P16 · 多交叉进阶：三股编织八交叉结 8_19（0:35）
+           ================================================================ -->
+      <section class="slide" data-slide="16" data-title="三股编织八交叉结 8₁₉" data-section="二、多交叉与动力学" data-sec="35" data-cue="拖动旋转模型观察 8 处非交替交叉：4 枚低自旋 Fe(II) 组织三条三联吡啶链按 (3,4)-环面编织，RCM 缝合得 192 原子单环（约 20 nm，BCR = 24），晶体属 D₄ 群，脱铁后手性保持。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、多交叉与动力学 · 环状三股螺旋编织</div>
+              <h2 class="slide-title">八交叉分子结（8<sub>19</sub>）：4 枚 Fe(II) 的三股编织</h2>
+            </div>
+            <div class="slide-header-meta">Danon &amp; Leigh, <em>Science</em> 2017 <cite class="ref-tag" data-ref="10">[10]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-45">
+            <div class="col-stack">
+              <div class="metric-grid">
+                <div class="metric-box" style="border-top-color:var(--accent-indigo);">
+                  <div class="metric-label">非交替交叉数</div>
+                  <div class="metric-val" style="color:var(--accent-indigo);">c = 8</div>
+                  <div class="metric-sub">(3,4)-环面三股编织</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">主链长度与穿越比</div>
+                  <div class="metric-val">192 原子</div>
+                  <div class="metric-sub">伸展约 20 nm ｜ BCR = 24</div>
+                </div>
+              </div>
+
+              <div class="plate plate-cobalt">
+                <h3 class="plate-title">结构与手性特征</h3>
+                <ul class="key-list" style="margin:0;">
+                  <li><strong>三股编织</strong>：4 枚低自旋 Fe(II) 与三条三联吡啶链形成环状三股螺旋，经一次 Grubbs 关环复分解缝合为单一闭环。</li>
+                  <li><strong>高对称晶体</strong>：含铁单晶呈现 <strong><span class="math">D</span><sub>4</sub> 点群</strong>。</li>
+                  <li><strong>脱铁手性保持</strong>：脱除铁离子后，圆二色光谱仍保持镜像对称，证实手性来源于共价拓扑骨架<cite class="ref-tag" data-ref="10">[10]</cite>。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="stage-frame">
+              <div class="stage-toolbar">
+                <span class="stage-label">三股编织八交叉结 (8<sub>19</sub> · 4 Fe)</span>
+                <span class="stage-hint">拖动旋转追踪 8 处交叉</span>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasKnot819" aria-label="八交叉分子结三维模型"></canvas>
+              </div>
+              <div class="stage-footer">
+                <span>4 枚低自旋 Fe(II) 锚定四角，三条链按 (3,4)-环面顺序交织闭合。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P17 · 动力学权衡：配位动力学两难（Taube 分类）（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="17" data-title="配位动力学两难（Taube 分类）" data-section="二、多交叉与动力学" data-sec="45" data-cue="依次点击 Zn(II)、Co(II)、Fe(II)、Co(III) 四张卡片：以 Taube 活泼/惰性分类与晶体场活化能 CFAE 解释“组装需活泼纠错，闭环需惰性保型”的矛盾。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、多交叉与动力学 · 配合物反应动力学与晶体场活化能</div>
+              <h2 class="slide-title">配位动力学两难：组装需要活泼，闭合需要惰性</h2>
+              <p class="slide-subtitle">基于 Taube 活泼/惰性分类与晶体场活化能（CFAE），比较四种常用模板金属的配体取代速率</p>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="14">[14]</cite><cite class="ref-tag" data-ref="15">[15]</cite><cite class="ref-tag" data-ref="21">[21]</cite></div>
+          </header>
+
+          <div class="slide-body layout-single" style="gap: 20px;">
+            <div class="kinetics-grid" id="kineticsTabs">
+              <button class="kin-btn is-labile is-active" data-kin="zn">
+                <div class="kin-ion">Zn(II) · 3d<sup>10</sup></div>
+                <span class="kin-tag is-labile">动力学活泼</span>
+                <div class="kin-sub">CFAE = 0 · 水交换 ~10<sup>7</sup>–10<sup>8</sup> s<sup>&minus;1</sup></div>
+              </button>
+              <button class="kin-btn is-labile" data-kin="co2">
+                <div class="kin-ion">Co(II) · 高自旋 d<sup>7</sup></div>
+                <span class="kin-tag is-labile">动力学活泼</span>
+                <div class="kin-sub">CFAE 很小 · 利于构象搜索</div>
+              </button>
+              <button class="kin-btn is-inert" data-kin="fe2">
+                <div class="kin-ion">Fe(II) · 低自旋 d<sup>6</sup></div>
+                <span class="kin-tag is-inert">相对惰性</span>
+                <div class="kin-sub">正值 CFAE · 适度重排并定型</div>
+              </button>
+              <button class="kin-btn is-inert" data-kin="co3">
+                <div class="kin-ion">Co(III) · 低自旋 d<sup>6</sup></div>
+                <span class="kin-tag is-inert">高度惰性</span>
+                <div class="kin-sub">水交换低至 ~10<sup>&minus;6</sup> s<sup>&minus;1</sup> · 冻结构型</div>
+              </button>
+            </div>
+
+            <div class="plate plate-cobalt" id="kineticsDetailCard">
+              <h3 class="plate-title" id="kinDetailTitle">Zn(II)（3d<sup>10</sup>）：CFAE = 0，适合多组分动态纠错</h3>
+              <p id="kinDetailBody">全满 d 壳层在取代前后配体场稳定化能均为零（CFAE = 0），水交换速率达 10<sup>7</sup>–10<sup>8</sup> s<sup>&minus;1</sup>。与可逆亚胺键配合时，错配片段可快速解离重排，支持 18 组分一锅组装博罗梅奥环。</p>
+            </div>
+
+            <div class="plate" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; padding:16px 24px;">
+              <div style="font-size:17px; color:var(--ink-primary);"><strong>核心矛盾</strong>：活泼金属在闭环阶段构型易松动；惰性金属易将错配中间体冻结在动力学陷阱中。</div>
+              <div style="font-size:15.5px; font-weight:700; color:var(--accent-cobalt);">下页方案：利用氧化态切换分阶段调控</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P18 · 氧化态切换：Co(II)/Co(III) 氧化还原动力学切换（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="18" data-title="Co(II)/Co(III) 氧化还原动力学切换" data-section="二、多交叉与动力学" data-sec="40" data-cue="展开 2024 年 Zhong & Leigh 的氧化还原切换策略：先以高自旋 Co(II) 折叠单链，再氧化为低自旋 Co(III) 冻结构型，最后 RCM 闭环脱钴；讨论该策略的适用边界。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、多交叉与动力学 · 将两个动力学阶段分配到同一元素的两个氧化态</div>
+              <h2 class="slide-title">Co(II)/Co(III) 氧化还原动力学切换（2024）</h2>
+            </div>
+            <div class="slide-header-meta">Zhong &amp; Leigh, <em>JACS</em> 2024 <cite class="ref-tag" data-ref="15">[15]</cite></div>
+          </header>
+
+          <div class="slide-body layout-single" style="gap: 22px;">
+            <div class="plate" style="padding: 24px 28px;">
+              <svg viewBox="0 0 920 190" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="Co(II)/Co(III) 氧化还原锁定三步流程">
+                <rect x="24" y="34" width="248" height="122" rx="4" fill="#FDF0E6" stroke="#C85A17" stroke-width="2"/>
+                <text x="148" y="72" font-size="18" font-weight="700" fill="#C85A17" text-anchor="middle">1. Co(II) 活泼折叠</text>
+                <text x="148" y="104" font-size="15" fill="#223347" text-anchor="middle">高自旋 d⁷ · 配体交换快</text>
+                <text x="148" y="132" font-size="14.5" fill="#52657A" text-anchor="middle">引导单链折叠为手性开环三叶结</text>
+
+                <line x1="278" y1="95" x2="332" y2="95" stroke="#0B192C" stroke-width="2.4"/>
+                <polygon points="340,95 327,88 327,102" fill="#0B192C"/>
+                <text x="309" y="74" font-size="14.5" font-weight="700" fill="#134E9B" text-anchor="middle">氧化 [O]</text>
+
+                <rect x="346" y="34" width="256" height="122" rx="4" fill="#E8F0FB" stroke="#134E9B" stroke-width="2.2"/>
+                <text x="474" y="72" font-size="18" font-weight="700" fill="#134E9B" text-anchor="middle">2. Co(III) 惰性冻结</text>
+                <text x="474" y="104" font-size="15" fill="#223347" text-anchor="middle">低自旋 d⁶ · 高晶体场活化能</text>
+                <text x="474" y="132" font-size="14.5" fill="#52657A" text-anchor="middle">已形成的螺旋手性构型不再重排</text>
+
+                <line x1="608" y1="95" x2="662" y2="95" stroke="#0B192C" stroke-width="2.4"/>
+                <polygon points="670,95 657,88 657,102" fill="#0B192C"/>
+                <text x="639" y="74" font-size="14" font-weight="700" fill="#0D7A6F" text-anchor="middle">RCM 脱钴</text>
+
+                <rect x="676" y="34" width="220" height="122" rx="4" fill="#E6F6F4" stroke="#0D7A6F" stroke-width="2.2"/>
+                <text x="786" y="72" font-size="18" font-weight="700" fill="#0D7A6F" text-anchor="middle">3. 单一构型 &Delta;-3₁ 结</text>
+                <text x="786" y="104" font-size="15" fill="#223347" text-anchor="middle">共价复分解闭环并脱除钴</text>
+                <text x="786" y="132" font-size="14.5" fill="#52657A" text-anchor="middle">高立体选择性纯有机三叶结</text>
+              </svg>
+            </div>
+
+            <div class="layout-equal" style="display:grid; gap:20px;">
+              <div class="plate plate-copper">
+                <h3 class="plate-title">电子结构与速率切换</h3>
+                <p>高自旋 d<sup>7</sup> Co(II) 氧化为低自旋 d<sup>6</sup> Co(III) 后，反键 <span class="math">e</span><sub>g</sub> 电子清空、中心电荷升至 +3，配体解离速率下降若干数量级，已形成的螺旋构型得以在闭环期间保持不变。</p>
+              </div>
+              <div class="plate plate-teal">
+                <h3 class="plate-title">类分子伴侣作用与适用边界</h3>
+                <p>先以较弱、可逆的配位帮助链寻找正确构象，再以较强约束固定；该策略的可推广性取决于金属是否具备两个电子构型不同的稳定氧化态，以及氧化还原条件是否与配体兼容。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P19 · 高配位数路线：单枚 9 配位稀土 Lu(III) 折叠单链（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="19" data-title="单枚 9 配位 Lu(III) 折叠单链" data-section="二、多交叉与动力学" data-sec="45" data-cue="介绍提高单核配位数的路线：Lu(III) 半径大、属硬酸、偏好 9 配位三冠三棱柱，单核即可螯合同一条链上的三个三齿 O,N,O 单元；折叠 90% → RCM 58% → Et₄NF 定量脱金属，2015 年引入点手性得单一手性产物。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、多交叉与动力学 · 不增加金属数目，而提高单核配位数</div>
+              <h2 class="slide-title">单枚 9 配位稀土 Lu(III) 折叠单链三叶结</h2>
+            </div>
+            <div class="slide-header-meta">Ayme, Zhang &amp; Leigh, <em>JACS</em> 2014 / 2015 <cite class="ref-tag" data-ref="26">[26]</cite><cite class="ref-tag" data-ref="27">[27]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-55">
+            <div class="plate" style="display:flex; flex-direction:column; gap:14px;">
+              <h3 class="plate-title" style="margin:0;">单核 9 配位三冠三棱柱折叠策略</h3>
+              <svg viewBox="0 0 460 215" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="单枚 Lu(III) 9 配位折叠一条单链为三叶结示意图">
+                <path d="M 24 68 C 52 38 78 98 106 68 C 134 38 158 98 184 68" fill="none" stroke="#0D7A6F" stroke-width="5" stroke-linecap="round"/>
+                <rect x="40" y="54" width="32" height="24" rx="3" fill="#E6F6F4" stroke="#0D7A6F" stroke-width="1.5"/>
+                <text x="56" y="70" font-size="10.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">ONO</text>
+                <rect x="92" y="54" width="32" height="24" rx="3" fill="#E6F6F4" stroke="#0D7A6F" stroke-width="1.5"/>
+                <text x="108" y="70" font-size="10.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">ONO</text>
+                <rect x="144" y="54" width="32" height="24" rx="3" fill="#E6F6F4" stroke="#0D7A6F" stroke-width="1.5"/>
+                <text x="160" y="70" font-size="10.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">ONO</text>
+                <text x="104" y="120" font-size="13" font-weight="700" fill="#0B192C" text-anchor="middle">含三个 2,6-吡啶二甲酰胺单元的单链</text>
+                <text x="104" y="142" font-size="12" fill="#52657A" text-anchor="middle">+ 1 当量 Lu(OTf)₃</text>
+
+                <line x1="202" y1="68" x2="256" y2="68" stroke="#134E9B" stroke-width="2.2"/>
+                <polygon points="262,68 251,62 251,74" fill="#134E9B"/>
+                <text x="232" y="54" font-size="12" font-weight="700" fill="#134E9B" text-anchor="middle">90% 折叠</text>
+
+                <!-- Single continuous folded trefoil strand around central 9-coord Lu(III) -->
+                <path d="M 380.7,39.0 L 385.8,48.2 L 387.8,58.2 L 386.8,67.6 L 383.7,75.5 L 379.5,81.5 L 375.3,85.7 L 371.7,88.5 L 369.4,90.9 L 368.2,93.6 L 367.5,97.3 L 366.5,102.4 L 364.4,108.7 L 360.3,115.5 L 353.8,121.8 L 345.1,126.4 L 335.0,128.2 L 324.4,126.7 L 314.8,121.7 L 307.4,113.7 L 303.2,103.6 L 302.7,92.8 L 305.8,82.5 L 311.9,74.1 L 319.9,68.1 L 328.6,65.0 L 336.8,64.2 L 343.8,65.2 L 349.1,66.9 L 353.0,68.4 L 356.0,69.0 L 359.0,68.4 L 362.9,66.9 L 368.2,65.2 L 375.2,64.2 L 383.4,65.0 L 392.1,68.1 L 400.1,74.1 L 406.2,82.5 L 409.3,92.8 L 408.8,103.6 L 404.6,113.7 L 397.2,121.7 L 387.6,126.7 L 377.0,128.2 L 366.9,126.4 L 358.2,121.8 L 351.7,115.5 L 347.6,108.7 L 345.5,102.4 L 344.5,97.3 L 343.8,93.6 L 342.6,90.9 L 340.3,88.5 L 336.7,85.7 L 332.5,81.5 L 328.3,75.5 L 325.2,67.6 L 324.2,58.2 L 326.2,48.2 L 331.3,39.0" fill="none" stroke="#0D7A6F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Three crisp over-crossing bridges along the single continuous strand -->
+                <path d="M 380.7,39.0 L 384.5,45.0 L 386.8,51.5 L 387.8,58.2 L 387.4,64.5 L 386.0,70.4 L 383.7,75.5 L 381.0,79.7 L 378.1,83.1 L 375.3,85.7 L 372.8,87.7" fill="none" stroke="#F7F8FA" stroke-width="9.5" stroke-linecap="round"/>
+                <path d="M 380.7,39.0 L 384.5,45.0 L 386.8,51.5 L 387.8,58.2 L 387.4,64.5 L 386.0,70.4 L 383.7,75.5 L 381.0,79.7 L 378.1,83.1 L 375.3,85.7 L 372.8,87.7" fill="none" stroke="#0D7A6F" stroke-width="5" stroke-linecap="round"/>
+                <path d="M 302.6,100.0 L 302.7,92.8 L 304.4,85.8 L 307.6,79.5 L 311.9,74.1 L 317.1,69.8 L 322.8,66.8 L 328.6,65.0 L 334.2,64.2 L 339.3,64.4 L 343.8,65.2 L 347.5,66.4 L 350.5,67.5 L 353.0,68.4" fill="none" stroke="#F7F8FA" stroke-width="9.5" stroke-linecap="round"/>
+                <path d="M 302.6,100.0 L 302.7,92.8 L 304.4,85.8 L 307.6,79.5 L 311.9,74.1 L 317.1,69.8 L 322.8,66.8 L 328.6,65.0 L 334.2,64.2 L 339.3,64.4 L 343.8,65.2 L 347.5,66.4 L 350.5,67.5 L 353.0,68.4" fill="none" stroke="#0D7A6F" stroke-width="5" stroke-linecap="round"/>
+                <path d="M 397.2,121.7 L 391.0,125.4 L 384.1,127.6 L 377.0,128.2 L 370.1,127.3 L 363.8,125.1 L 358.2,121.8 L 353.6,117.7 L 350.1,113.3 L 347.6,108.7 L 346.0,104.4 L 345.0,100.6 L 344.5,97.3 L 344.1,94.7" fill="none" stroke="#F7F8FA" stroke-width="9.5" stroke-linecap="round"/>
+                <path d="M 397.2,121.7 L 391.0,125.4 L 384.1,127.6 L 377.0,128.2 L 370.1,127.3 L 363.8,125.1 L 358.2,121.8 L 353.6,117.7 L 350.1,113.3 L 347.6,108.7 L 346.0,104.4 L 345.0,100.6 L 344.5,97.3 L 344.1,94.7" fill="none" stroke="#0D7A6F" stroke-width="5" stroke-linecap="round"/>
+                <!-- Dashed RCM closure gap & terminal alkene endpoints -->
+                <path d="M 331.3 39.0 Q 356 24 380.7 39.0" fill="none" stroke="#C85A17" stroke-width="2" stroke-dasharray="3.5 3"/>
+                <circle cx="331.3" cy="39.0" r="4.8" fill="#10B981" stroke="#065F46" stroke-width="1.3"/>
+                <circle cx="380.7" cy="39.0" r="4.8" fill="#10B981" stroke="#065F46" stroke-width="1.3"/>
+                <text x="356" y="21" font-size="10.5" font-weight="700" fill="#C85A17" text-anchor="middle">RCM 闭环端基</text>
+                <!-- Central 9-coordinate Lu(III) ion -->
+                <circle cx="356" cy="88" r="17" fill="#4B3FA8" stroke="#1E1B4B" stroke-width="1.8"/>
+                <text x="356" y="92.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Lu³⁺</text>
+                <text x="230" y="178" font-size="13.5" font-weight="700" fill="#4B3FA8" text-anchor="middle">9 配位折叠（90%）→ RCM 闭环（58%）→ Et₄NF 定量脱金属</text>
+                <text x="230" y="200" font-size="12" fill="#52657A" text-anchor="middle">同一条单链绕单个三冠三棱柱中心连续折叠出三次交叉</text>
+              </svg>
+            </div>
+
+            <div class="reading-prose" style="border-left:4px solid var(--accent-indigo);">
+              <h3 class="plate-title">三冠三棱柱配位几何与单链折叠</h3>
+              <p>三价镥离子（<strong>Lu<sup>3+</sup></strong>）半径较大、属硬酸，偏好 <strong>9 配位三冠三棱柱</strong>构型（6 个棱柱顶点 + 3 个侧面帽位）。同一条链上的三个三齿 2,6-吡啶二甲酰胺（O,N,O）单元各占一个帽位及相邻两顶点，以近似三重对称环绕单个金属中心形成三次交叉。</p>
+              <p>实验上，1 当量 Lu(OTf)<sub>3</sub> 使 <strong>90%</strong> 的单链折叠为三叶结前体，经 RCM 闭环（<strong>58%</strong>）与 Et<sub>4</sub>NF 定量脱金属即可得纯有机三叶结<cite class="ref-tag" data-ref="26">[26]</cite>；2015 年引入点手性中心后可直接获得单一手性产物<cite class="ref-tag" data-ref="27">[27]</cite>（闭环收率低于折叠比例，表明闭合步骤仍是限速环节）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P20 · 无外部模板：半夹心 Cp*Ir/Rh 有机金属矩形（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="20" data-title="半夹心 Cp*Ir/Rh 有机金属矩形" data-section="二、无外部模板" data-sec="40" data-cue="介绍金属不再作为可移除外部模板的路线：η⁵-Cp* 占据八面体三个面式位点，留下刚性 90° 三配位拐角，经双核分子夹组装为四核矩形，依靠多重 π–π 堆积自发穿插。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、无外部模板 · 金属直接进入大环骨架的自组装</div>
+              <h2 class="slide-title">半夹心 &eta;<sup>5</sup>-Cp*Ir/Rh 单元与有机金属矩形</h2>
+            </div>
+            <div class="slide-header-meta">金国新课题组 <cite class="ref-tag" data-ref="12">[12]</cite><cite class="ref-tag" data-ref="23">[23]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-55">
+            <div class="plate" style="display:flex; flex-direction:column; gap:14px;">
+              <h3 class="plate-title" style="margin:0;">半夹心 90&deg; 拐角 → 双核分子夹 → 有机金属矩形</h3>
+              <svg viewBox="0 0 460 220" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="半夹心 Cp*M 双核分子夹自组装为有机金属矩形示意图">
+                <polygon points="68,36 96,54 86,84 50,84 40,54" fill="#E2E8F0" stroke="#334155" stroke-width="1.8"/>
+                <text x="68" y="66" font-size="13" font-weight="700" fill="#0B192C" text-anchor="middle">Cp*</text>
+                <line x1="68" y1="84" x2="68" y2="106" stroke="#334155" stroke-width="2.2"/>
+                <line x1="68" y1="118" x2="36" y2="152" stroke="#0D7A6F" stroke-width="3.2" stroke-linecap="round"/>
+                <line x1="68" y1="118" x2="68" y2="158" stroke="#0D7A6F" stroke-width="3.2" stroke-linecap="round"/>
+                <line x1="68" y1="118" x2="100" y2="152" stroke="#0D7A6F" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="68" cy="116" r="14" fill="#0D7A6F" stroke="#064E3B" stroke-width="1.5"/>
+                <text x="68" y="121" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+                <text x="68" y="186" font-size="12.5" font-weight="700" fill="#0B192C" text-anchor="middle">刚性 90° 拐角</text>
+                <text x="68" y="204" font-size="11.5" fill="#52657A" text-anchor="middle">M = Ir(III), Rh(III)</text>
+
+                <line x1="118" y1="114" x2="150" y2="114" stroke="#64748B" stroke-width="2"/>
+                <polygon points="156,114 146,108 146,120" fill="#64748B"/>
+
+                <rect x="172" y="54" width="66" height="22" rx="3" fill="#FDF0E6" stroke="#C85A17" stroke-width="1.6"/>
+                <text x="205" y="69" font-size="11.5" font-weight="700" fill="#C85A17" text-anchor="middle">双齿桥联</text>
+                <circle cx="176" cy="108" r="12" fill="#0D7A6F" stroke="#064E3B" stroke-width="1.4"/>
+                <circle cx="234" cy="108" r="12" fill="#0D7A6F" stroke="#064E3B" stroke-width="1.4"/>
+                <text x="176" y="112" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+                <text x="234" y="112" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+                <line x1="176" y1="76" x2="176" y2="96" stroke="#334155" stroke-width="2.2"/>
+                <line x1="234" y1="76" x2="234" y2="96" stroke="#334155" stroke-width="2.2"/>
+                <line x1="176" y1="120" x2="176" y2="150" stroke="#134E9B" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <line x1="234" y1="120" x2="234" y2="150" stroke="#134E9B" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <text x="205" y="186" font-size="12.5" font-weight="700" fill="#0B192C" text-anchor="middle">双核分子夹</text>
+                <text x="205" y="204" font-size="11.5" fill="#52657A" text-anchor="middle">调控金属间距 d</text>
+
+                <line x1="258" y1="114" x2="290" y2="114" stroke="#64748B" stroke-width="2"/>
+                <polygon points="296,114 286,108 286,120" fill="#64748B"/>
+
+                <rect x="314" y="54" width="122" height="106" rx="4" fill="#E8F0FB" stroke="#134E9B" stroke-width="3"/>
+                <circle cx="314" cy="54" r="10" fill="#0D7A6F" stroke="#064E3B" stroke-width="1.4"/>
+                <text x="314" y="57.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+                <circle cx="436" cy="54" r="10" fill="#0D7A6F" stroke="#064E3B" stroke-width="1.4"/>
+                <text x="436" y="57.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+                <circle cx="314" cy="160" r="10" fill="#0D7A6F" stroke="#064E3B" stroke-width="1.4"/>
+                <text x="314" y="163.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+                <circle cx="436" cy="160" r="10" fill="#0D7A6F" stroke="#064E3B" stroke-width="1.4"/>
+                <text x="436" y="163.5" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+                <text x="375" y="103" font-size="13" font-weight="700" fill="#134E9B" text-anchor="middle">有机金属矩形</text>
+                <text x="375" y="124" font-size="11.5" fill="#52657A" text-anchor="middle">多重 π–π 堆积穿插</text>
+                <text x="375" y="186" font-size="12.5" font-weight="700" fill="#0D7A6F" text-anchor="middle">无外部模板</text>
+                <text x="375" y="204" font-size="11.5" fill="#52657A" text-anchor="middle">溶液中动态平衡</text>
+              </svg>
+            </div>
+
+            <div class="col-stack">
+              <div class="plate plate-teal">
+                <h3 class="plate-title">设计要点与调控参数</h3>
+                <ul class="key-list" style="margin:0;">
+                  <li><strong>面式封位</strong>：&eta;<sup>5</sup>-Cp* 占据八面体三个面式配位点，使 Ir(III) 或 Rh(III) 仅剩三个互相垂直的位点，形成刚性 90&deg; 拐角。</li>
+                  <li><strong>自发穿插</strong>：双核分子夹经吡啶长桥组装为四核有机金属矩形，矩形间通过多重芳环 <strong>&pi;–&pi; 堆积</strong>自发互锁<cite class="ref-tag" data-ref="12">[12]</cite>。</li>
+                  <li><strong>几何调控</strong>：由于金属保留在骨架中，通过改变双核夹间距、桥联配体长宽比以及浓度和溶剂即可切换目标拓扑。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P21 · 无外部模板案例：拓扑切换与所罗门链环（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="21" data-title="拓扑切换与所罗门链环" data-section="二、无外部模板" data-sec="45" data-cue="在 [2]索烃、所罗门 4²₁、博罗梅奥 6³₂ 三个模型间切换，结合右侧 2007 所罗门链环单晶与 2020 手性诱导合成，强调该路线在溶液中保持动态平衡的可调控价值。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、无外部模板 · 几何参数调控与实测晶体</div>
+              <h2 class="slide-title">从 [2]索烃、所罗门链环（4<sup>2</sup><sub>1</sub>）到博罗梅奥环的切换</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="12">[12]</cite><cite class="ref-tag" data-ref="23">[23]</cite><cite class="ref-tag" data-ref="24">[24]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-55">
+            <div class="stage-frame">
+              <div class="stage-toolbar">
+                <div class="seg-group" id="jinLinkTabs">
+                  <button class="seg-btn" data-jmodel="catenane">[2]索烃 2<sup>2</sup><sub>1</sub></button>
+                  <button class="seg-btn is-active" data-jmodel="solomon">所罗门 4<sup>2</sup><sub>1</sub></button>
+                  <button class="seg-btn" data-jmodel="borromean">博罗梅奥 6<sup>3</sup><sub>2</sub></button>
+                </div>
+                <span class="stage-hint">拖动旋转对比</span>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasJinLink" aria-label="半夹心体系索烃、所罗门链环与博罗梅奥环三维切换"></canvas>
+              </div>
+              <div class="stage-footer">
+                <span id="jinLinkFoot"><strong>所罗门链环 (4<sup>2</sup><sub>1</sub>)</strong>：两环四次交错（|Lk| = 2），4 枚半夹心 Ir/Rh 节点支撑双重互锁。</span>
+              </div>
+            </div>
+
+            <div class="col-stack">
+              <div class="xrd-plate">
+                <div class="xrd-plate-head">
+                  <span>分子所罗门链环实测单晶结构</span>
+                  <span style="color:var(--ink-muted); font-weight:500;">Angew. Chem. 2007, 46, 218</span>
+                </div>
+                <div class="xrd-plate-imgwrap" style="min-height:180px;">
+                  <img src="assets/xrd_solomon_2007.jpg" alt="分子所罗门链环单晶 X 射线衍射结构图" style="max-height:230px;" />
+                </div>
+              </div>
+
+              <div class="plate plate-copper" style="padding:16px 20px;">
+                <p style="font-size:15.5px;"><strong>动态可逆与手性诱导</strong>：半夹心体系在溶液中保持动态平衡，改变配体长宽比、双核夹间距或浓度即可在 2<sup>2</sup><sub>1</sub>、4<sup>2</sup><sub>1</sub> 与 6<sup>3</sup><sub>2</sub> 间切换；2020 年金国新课题组通过手性诱导实现了<strong>高立体选择性拓扑手性所罗门链环</strong>的合成<cite class="ref-tag" data-ref="24">[24]</cite>。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P22 · 六大配位导向拓扑体系对照（0:35）
+           ================================================================ -->
+      <section class="slide" data-slide="22" data-title="六大配位导向拓扑体系对照" data-section="二、汇总对照" data-sec="35" data-cue="依次点击「RCM 共价闭环」「动态/无模板自组装」「拓扑手性」三个筛选按钮，把六大体系按闭合方式归结为三条技术路线，并点明各自优势与代价。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">二、阶段汇总 · 按闭合方式划分三条技术路线</div>
+              <h2 class="slide-title">六大配位导向拓扑体系对照</h2>
+            </div>
+            <div class="seg-group" id="matrixFilter">
+              <button class="seg-btn is-active" data-mfilter="all">全部体系</button>
+              <button class="seg-btn" data-mfilter="kinetic">RCM 共价闭环</button>
+              <button class="seg-btn" data-mfilter="dynamic">动态/无模板自组装</button>
+              <button class="seg-btn" data-mfilter="chiral">拓扑手性</button>
+            </div>
+          </header>
+
+          <div class="slide-body layout-single">
+            <div class="matrix-wrap">
+              <table class="matrix-table" id="comparisonMatrix">
+                <thead>
+                  <tr>
+                    <th style="width:17%;">代表体系</th>
+                    <th style="width:20%;">配位几何</th>
+                    <th style="width:21%;">选择性来源</th>
+                    <th style="width:20%;">闭合方式与收率</th>
+                    <th style="width:22%;">主要结构与表征</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-tags="kinetic chiral">
+                    <td><div class="matrix-sys-name">Cu(I) 三叶结 (3<sub>1</sub>)</div><div class="matrix-sys-author">Sauvage 1989/97<cite class="ref-tag" data-ref="3">[3]</cite><cite class="ref-tag" data-ref="4">[4]</cite></div></td>
+                    <td>菲绕啉 拟 <span class="math">D</span><sub>2d</sub> 畸变四面体</td>
+                    <td>2,9-芳基空间屏蔽；双核 3 半扭转</td>
+                    <td>1989 成醚 <strong>3%</strong> ｜ 1997 RCM <strong>74%</strong></td>
+                    <td>单晶确证；脱铜后保留 AB 裂分与镜像 CD</td>
+                  </tr>
+                  <tr data-tags="dynamic">
+                    <td><div class="matrix-sys-name">Zn(II) 博罗梅奥环</div><div class="matrix-sys-author">Stoddart 2004/05<cite class="ref-tag" data-ref="5">[5]</cite><cite class="ref-tag" data-ref="16">[16]</cite></div></td>
+                    <td><strong>畸变六配位 N<sub>5</sub>O</strong>（含 CF<sub>3</sub>COO<sup>&minus;</sup>）</td>
+                    <td>可逆配位 + 可逆亚胺热力学纠错</td>
+                    <td>动态缩合 <strong>~90%</strong>（NMR）；2005 还原脱锌</td>
+                    <td>正交三椭圆；ESI-MS 3+–5+；整体非手性</td>
+                  </tr>
+                  <tr data-tags="dynamic chiral">
+                    <td><div class="matrix-sys-name">Fe(II) 五叶结 (5<sub>1</sub>)</div><div class="matrix-sys-author">Leigh 2012<cite class="ref-tag" data-ref="7">[7]</cite></div></td>
+                    <td>低自旋 d<sup>6</sup> 八面体 + 中心 Cl<sup>&minus;</sup></td>
+                    <td>5 Fe(II) 螺旋 + 10 条 C–H<span class="hbond">···</span>Cl<sup>&minus;</sup> 氢键</td>
+                    <td>动态亚胺一锅闭环 <strong>44% 分离收率</strong></td>
+                    <td>换 PF<sub>6</sub><sup>&minus;</sup> 不成结；氢键 2.6–2.9 &Aring;</td>
+                  </tr>
+                  <tr data-tags="kinetic chiral">
+                    <td><div class="matrix-sys-name">Lu(III) 三叶结 (3<sub>1</sub>)</div><div class="matrix-sys-author">Leigh 2014/15<cite class="ref-tag" data-ref="26">[26]</cite><cite class="ref-tag" data-ref="27">[27]</cite></div></td>
+                    <td>单核 f 区 9 配位三冠三棱柱</td>
+                    <td>单链 3 个 O,N,O 单元绕单核折叠</td>
+                    <td>折叠 <strong>90%</strong> → RCM <strong>58%</strong> → Et<sub>4</sub>NF 脱金属</td>
+                    <td>点手性诱导得单一手性产物，现镜像 CD</td>
+                  </tr>
+                  <tr data-tags="kinetic chiral">
+                    <td><div class="matrix-sys-name">Fe(II) 八交叉 (8<sub>19</sub>)</div><div class="matrix-sys-author">Leigh 2017<cite class="ref-tag" data-ref="10">[10]</cite></div></td>
+                    <td>4 核低自旋 d<sup>6</sup> 三股螺旋</td>
+                    <td>配体长度 + (3,4)-环面三股编织</td>
+                    <td>Grubbs RCM 缝合（192 原子，BCR = 24）</td>
+                    <td>含铁晶体 <strong><span class="math">D</span><sub>4</sub></strong> 群；脱铁保留镜像 CD</td>
+                  </tr>
+                  <tr data-tags="dynamic chiral">
+                    <td><div class="matrix-sys-name">Cp*M 链环 (4<sup>2</sup><sub>1</sub>/6<sup>3</sup><sub>2</sub>)</div><div class="matrix-sys-author">金国新 2018/20<cite class="ref-tag" data-ref="12">[12]</cite><cite class="ref-tag" data-ref="24">[24]</cite></div></td>
+                    <td>半夹心 &eta;<sup>5</sup>-Cp*Ir/Rh 刚性 90&deg; 拐角</td>
+                    <td>双核夹间距、长宽比与多重 &pi;–&pi; 堆积</td>
+                    <td>无外部模板动态自组装；手性诱导 4<sup>2</sup><sub>1</sub></td>
+                    <td>随几何参数切换 2<sup>2</sup><sub>1</sub> / 4<sup>2</sup><sub>1</sub> / 6<sup>3</sup><sub>2</sub></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P23 · 三、点群判据与拓扑手性（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="23" data-title="点群判据与拓扑手性" data-section="三、结构与手性验证" data-sec="45" data-cue="切换 Λ/Δ 并开关对称轴显示：用群论形式判据（是否含非正常旋转轴 Sₙ）区分手性的 D₃/D₅/D₄ 分子结与非手性的博罗梅奥环（溶液 T_h / 晶体 S₆）。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">三、结构验证与手性判据（一）· 点群对称性</div>
+              <h2 class="slide-title">点群判据与拓扑手性</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="5">[5]</cite><cite class="ref-tag" data-ref="10">[10]</cite><cite class="ref-tag" data-ref="18">[18]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-45">
+            <div class="stage-frame">
+              <div class="stage-toolbar">
+                <span class="stage-label"><span class="math">D</span><sub>3</sub> = {E, 2C<sub>3</sub>, 3C<sub>2</sub>'}</span>
+                <div class="seg-group" id="chiralBtns">
+                  <button class="seg-btn is-active" data-hand="1">&Lambda; 左手</button>
+                  <button class="seg-btn" data-hand="-1">&Delta; 右手</button>
+                  <button class="seg-btn is-active" id="btnToggleAxes">对称轴</button>
+                </div>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasChiral" aria-label="三叶结 D3 对称元素三维模型"></canvas>
+              </div>
+              <div class="stage-footer">
+                <span>仅含纯旋转轴、不含 S<sub>n</sub>（&sigma; = S<sub>1</sub>, i = S<sub>2</sub>）→ 手性</span>
+              </div>
+            </div>
+
+            <div class="col-stack">
+              <div class="plate plate-copper">
+                <h3 class="plate-title">对照：[Co(en)<sub>3</sub>]<sup>3+</sup>（<span class="math">D</span><sub>3</sub>）可分子内消旋</h3>
+                <p>点群同为手性的 <span class="math">D</span><sub>3</sub>，但在溶液中除配体解离外，还可通过 <strong>Bailar 或 R&acirc;y–Dutt 扭转</strong>实现 &Lambda; &rightleftharpoons; &Delta; 外消旋<cite class="ref-tag" data-ref="18">[18]</cite>。</p>
+              </div>
+
+              <div class="plate plate-teal">
+                <h3 class="plate-title">手性分子结（<span class="math">D</span><sub>3</sub> / <span class="math">D</span><sub>5</sub> / 晶体 <span class="math">D</span><sub>4</sub>）</h3>
+                <p>对称操作仅含纯旋转轴，属手性分子；且共价闭环锁定了交叉顺序，<strong>不断开共价键无法外消旋</strong>，脱金属后手性保持。</p>
+              </div>
+
+              <div class="plate plate-cobalt">
+                <h3 class="plate-title">博罗梅奥环（溶液 <span class="math">T</span><sub>h</sub> / 单晶 <span class="math">S</span><sub>6</sub>）</h3>
+                <p>溶液中时间平均呈 <span class="math">T</span><sub>h</sub>、单晶中呈 <span class="math">S</span><sub>6</sub>，两者均含非正常旋转轴 <span class="math">S</span><sub>n</sub>，因此整体为<strong>非手性</strong><cite class="ref-tag" data-ref="5">[5]</cite>。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P24 · [Co(en)₃]³⁺ 的分子内扭转与拓扑禁阻（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="24" data-title="Bailar 与 Rây–Dutt 扭转 vs 拓扑禁阻" data-section="三、结构与手性验证" data-sec="40" data-cue="对照说明：点群回答是否手性，形变类回答能否外消旋。[Co(en)₃]³⁺ 经三角棱柱过渡态不需要链穿过链，而三叶结共价闭环使 Λ → Δ 的连续形变在三维空间中拓扑禁阻。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">三、结构验证与手性判据（二）· 构型手性与拓扑手性的区别</div>
+              <h2 class="slide-title">Bailar / R&acirc;y–Dutt 扭转与三叶结的拓扑禁阻</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="6">[6]</cite><cite class="ref-tag" data-ref="18">[18]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-55">
+            <div class="plate" style="display:flex; flex-direction:column; gap:14px;">
+              <h3 class="plate-title" style="margin:0;">八面体配合物：经 D<sub>3h</sub> 三角棱柱过渡态反转手性</h3>
+              <svg viewBox="0 0 470 218" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="Bailar 扭转经三角棱柱过渡态从 Lambda 到 Delta 反转示意图（含三条 en 螯合桥）">
+                <!-- Left: Λ-[Co(en)3]3+ (left-handed propeller: front vertices connect counter-clockwise to back vertices) -->
+                <polygon points="78,44 38,112 118,112" fill="none" stroke="#0D7A6F" stroke-width="2"/>
+                <polygon points="78,136 38,68 118,68" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <!-- Three bidentate en chelate straps twisting counter-clockwise (Λ) -->
+                <path d="M 78,44 Q 50,48 38,68" fill="none" stroke="#0D7A6F" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M 38,112 Q 52,134 78,136" fill="none" stroke="#0D7A6F" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M 118,112 Q 128,88 118,68" fill="none" stroke="#0D7A6F" stroke-width="4.2" stroke-linecap="round"/>
+                <circle cx="78" cy="44" r="4" fill="#0D7A6F"/><circle cx="38" cy="112" r="4" fill="#0D7A6F"/><circle cx="118" cy="112" r="4" fill="#0D7A6F"/>
+                <circle cx="38" cy="68" r="3.5" fill="#FFFFFF" stroke="#0D7A6F" stroke-width="1.8"/><circle cx="78" cy="136" r="3.5" fill="#FFFFFF" stroke="#0D7A6F" stroke-width="1.8"/><circle cx="118" cy="68" r="3.5" fill="#FFFFFF" stroke="#0D7A6F" stroke-width="1.8"/>
+                <circle cx="78" cy="90" r="12" fill="#0D7A6F"/>
+                <text x="78" y="94" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Λ</text>
+                <text x="78" y="168" font-size="13" font-weight="700" fill="#0D7A6F" text-anchor="middle">Λ 八面体（左旋螯合桥）</text>
+                <text x="78" y="188" font-size="11.5" fill="#52657A" text-anchor="middle">手性 D₃ 点群</text>
+
+                <line x1="136" y1="90" x2="176" y2="90" stroke="#0B192C" stroke-width="2"/>
+                <polygon points="182,90 172,84 172,96" fill="#0B192C"/>
+                <text x="159" y="75" font-size="11" font-weight="700" fill="#134E9B" text-anchor="middle">绕 C₃ 扭 60°</text>
+
+                <!-- Middle: D3h Trigonal Prism TS (eclipsed faces with 3 parallel en straps -> horizontal mirror σh) -->
+                <polygon points="236,56 202,118 270,118" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <polygon points="236,44 196,112 276,112" fill="#FDF0E6" fill-opacity="0.6" stroke="#C85A17" stroke-width="2.2"/>
+                <line x1="236" y1="44" x2="236" y2="56" stroke="#C85A17" stroke-width="4" stroke-linecap="round"/>
+                <line x1="196" y1="112" x2="202" y2="118" stroke="#C85A17" stroke-width="4" stroke-linecap="round"/>
+                <line x1="276" y1="112" x2="270" y2="118" stroke="#C85A17" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="236" cy="44" r="4" fill="#C85A17"/><circle cx="196" cy="112" r="4" fill="#C85A17"/><circle cx="276" cy="112" r="4" fill="#C85A17"/>
+                <circle cx="236" cy="92" r="12" fill="#C85A17"/>
+                <text x="236" y="96" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">TS</text>
+                <text x="236" y="168" font-size="13" font-weight="700" fill="#C85A17" text-anchor="middle">三角棱柱过渡态（重叠）</text>
+                <text x="236" y="188" font-size="11.5" fill="#52657A" text-anchor="middle">非手性 D₃h（含 σh）</text>
+
+                <line x1="290" y1="90" x2="332" y2="90" stroke="#0B192C" stroke-width="2"/>
+                <polygon points="338,90 328,84 328,96" fill="#0B192C"/>
+                <text x="313" y="74" font-size="11.5" font-weight="700" fill="#134E9B" text-anchor="middle">再扭 60°</text>
+
+                <!-- Right: Δ-[Co(en)3]3+ (right-handed propeller: front vertices connect clockwise to back vertices) -->
+                <polygon points="394,44 354,112 434,112" fill="none" stroke="#B81D3A" stroke-width="2"/>
+                <polygon points="394,136 354,68 434,68" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3"/>
+                <!-- Three bidentate en chelate straps twisting clockwise (Δ) -->
+                <path d="M 394,44 Q 422,48 434,68" fill="none" stroke="#B81D3A" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M 434,112 Q 420,134 394,136" fill="none" stroke="#B81D3A" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M 354,112 Q 344,88 354,68" fill="none" stroke="#B81D3A" stroke-width="4.2" stroke-linecap="round"/>
+                <circle cx="394" cy="44" r="4" fill="#B81D3A"/><circle cx="354" cy="112" r="4" fill="#B81D3A"/><circle cx="434" cy="112" r="4" fill="#B81D3A"/>
+                <circle cx="434" cy="68" r="3.5" fill="#FFFFFF" stroke="#B81D3A" stroke-width="1.8"/><circle cx="394" cy="136" r="3.5" fill="#FFFFFF" stroke="#B81D3A" stroke-width="1.8"/><circle cx="354" cy="68" r="3.5" fill="#FFFFFF" stroke="#B81D3A" stroke-width="1.8"/>
+                <circle cx="394" cy="90" r="12" fill="#B81D3A"/>
+                <text x="394" y="94" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Δ</text>
+                <text x="394" y="168" font-size="13" font-weight="700" fill="#B81D3A" text-anchor="middle">Δ 八面体（右旋螯合桥）</text>
+                <text x="394" y="188" font-size="11.5" fill="#52657A" text-anchor="middle">手性 D₃ 点群</text>
+                <text x="236" y="209" font-size="11" fill="#52657A" text-anchor="middle">粗弧线示 3 条双齿 en 螯合桥（实心点：前三角面；空心点：后三角面）</text>
+              </svg>
+            </div>
+
+            <div class="reading-prose" style="border-left:4px solid var(--accent-copper);">
+              <h3 class="plate-title">点群回答是否手性，形变类回答能否消旋</h3>
+              <p>在 [Co(en)<sub>3</sub>]<sup>3+</sup> 中，<strong>Bailar 扭转</strong>使两个三角面绕 C<sub>3</sub> 轴相对旋转 120&deg;，经含镜面 &sigma;<sub>h</sub> 的 D<sub>3h</sub> 三角棱柱过渡态反转手性；<strong>R&acirc;y–Dutt 扭转</strong>绕假 C<sub>3</sub> 轴进行。二者均不要求共价骨架彼此穿透，活化能虽高但路径允许<cite class="ref-tag" data-ref="18">[18]</cite>。</p>
+              <p>三叶结（3<sub>1</sub>）的三条螺旋链已共价闭合为单一环，任何把 &Lambda;-3<sub>1</sub> 变为 &Delta;-3<sub>1</sub> 的连续形变都要求链穿过链，在三维空间中属于<strong>拓扑禁阻</strong>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P25 · 四类实验手段的互相印证（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="25" data-title="四类实验手段的互相印证" data-section="三、结构与手性验证" data-sec="45" data-cue="结合右侧 Λ/Δ 镜像叠合 ECD 曲线归纳四者分工：质谱定组成与互锁稳定性、核磁看穿环微环境与 AB 裂分、ECD 证脱金属后整体手性、单晶定三维交叉与绝对构型；强调四者在同一样品上需彼此一致。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">三、结构验证与手性判据（三）· 谱学与晶体学互证</div>
+              <h2 class="slide-title">四类实验手段如何共同确认成结？</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="5">[5]</cite><cite class="ref-tag" data-ref="7">[7]</cite><cite class="ref-tag" data-ref="10">[10]</cite><cite class="ref-tag" data-ref="17">[17]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-55">
+            <div class="evidence-grid">
+              <div class="evidence-card">
+                <h4>1. HR-ESI-MS / CID（组成与骨架）</h4>
+                <p>由多电荷峰包间隔（&sim;1/z）读出电荷态与分子量；CID 条件下弱键先碎裂，主链不断裂时不产生单环碎片。</p>
+              </div>
+              <div class="evidence-card" style="border-top-color:var(--accent-copper);">
+                <h4>2. <sup>1</sup>H NMR（穿环局部环境）</h4>
+                <p>穿环质子落入芳环屏蔽锥，向高场移动 <strong class="nowrap">1–3 ppm</strong>；手性三叶结亚甲基呈非对映异位 AB 四重峰。</p>
+              </div>
+              <div class="evidence-card" style="border-top-color:var(--accent-teal);">
+                <h4>3. 圆二色光谱 ECD（整体手性）</h4>
+                <p>拆分后给出镜像 Cotton 效应（&Delta;&epsilon;）；脱除金属后曲线形状保持不变，证实手性来自共价骨架<cite class="ref-tag" data-ref="10">[10]</cite><cite class="ref-tag" data-ref="17">[17]</cite>。</p>
+              </div>
+              <div class="evidence-card" style="border-top-color:var(--accent-crimson);">
+                <h4>4. 单晶衍射 SC-XRD（三维连接）</h4>
+                <p>给出原子坐标，直接判定每处交叉的上下关系、N<sub>5</sub>O 配位球、中心 Cl<sup>&minus;</sup> 十条氢键及绝对构型。</p>
+              </div>
+            </div>
+
+            <div class="plate" style="display:flex; flex-direction:column; gap:14px;">
+              <h3 class="plate-title" style="margin:0;">拓扑对映体镜像 ECD 曲线示意</h3>
+              <svg id="ecdSvg" viewBox="0 0 440 245" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="拓扑对映体镜像 ECD 示意光谱"></svg>
+              <div style="font-size:14px; color:var(--ink-muted);">高斯模拟曲线 · 实测拆分数据见 Rapenne (1996)<cite class="ref-tag" data-ref="17">[17]</cite> 与 Danon (2017)<cite class="ref-tag" data-ref="10">[10]</cite></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P26 · 四、功能化（一）：五叶结变构催化开关（0:45）
+           ================================================================ -->
+      <section class="slide" data-slide="26" data-title="功能化（一）：五叶结变构催化开关" data-section="四、功能化应用" data-sec="45" data-cue="点击「加入 5 Zn²⁺」观察五叶结骨架收缩：自由态空腔松弛（OFF），配位 5 Zn²⁺ 后结眼对 Br⁻ 结合常数达 7.7×10⁸ M⁻¹（ON），可加速 Ph₂CHBr 水解并原位产生 Ph₃C⁺ 催化加成反应。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">四、功能化应用（一）· 人工变构催化</div>
+              <h2 class="slide-title">RCM 五叶结变构催化开关（Marcos &amp; Leigh, 2016）</h2>
+            </div>
+            <div class="slide-header-meta">Marcos &amp; Leigh, <em>Science</em> 2016 <cite class="ref-tag" data-ref="8">[8]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-45">
+            <div class="stage-frame">
+              <div class="stage-toolbar">
+                <span class="stage-label">交互模型：OFF ⇌ ON 变构收缩</span>
+                <button class="btn btn-sm btn-teal" id="btnToggleCatalysis">加入 5 Zn²⁺（切换 ON）</button>
+              </div>
+              <div class="canvas-host">
+                <canvas id="canvasCatalysis" aria-label="RCM 五叶结 OFF/ON 变构催化开关模型"></canvas>
+              </div>
+              <div class="stage-footer">
+                <span id="catalysisFoot">休眠态 OFF：脱金属的自由五叶结空腔松弛，对阴离子结合很弱。</span>
+              </div>
+            </div>
+
+            <div class="col-stack">
+              <div class="switch-banner" id="catalysisBanner">
+                <div>
+                  <div class="switch-state-title" id="catalysisStateTitle">休眠态 OFF · 自由 RCM 五叶结</div>
+                  <div style="font-size:15px; color:var(--ink-body); margin-top:4px;" id="catalysisStateSub">加入 5 当量 Zn<sup>2+</sup> 后，外围联吡啶配位驱动骨架收缩。</div>
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                  <div style="font-size:13.5px; color:var(--ink-muted);">乙腈 <span class="math">K</span><sub>a</sub>(Br<sup>&minus;</sup>)</div>
+                  <div style="font-weight:700; font-size:18px; color:var(--ink-primary);" id="catalysisKa">关闭</div>
+                </div>
+              </div>
+
+              <div class="route-card" id="routeCard1">
+                <h4>路线一：加速 Ph<sub>2</sub>CHBr 水解</h4>
+                <p>中心结眼从 <strong>Ph<sub>2</sub>CHBr</strong> 夺取 Br<sup>&minus;</sup>，提高碳正离子生成速率，从而加速水解反应。</p>
+              </div>
+
+              <div class="route-card" id="routeCard2">
+                <h4>路线二：原位生成 Ph<sub>3</sub>C<sup>+</sup> 催化</h4>
+                <p>从 <strong>Ph<sub>3</sub>CBr</strong> 夺取 Br<sup>&minus;</sup> 原位生成三苯甲基正离子，作为 Lewis 酸催化 <strong>Mukaiyama–Michael</strong> 与 <strong>Diels–Alder</strong> 反应。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P27 · 变构机制与六组对照实验（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="27" data-title="变构机制与六组对照实验" data-section="四、功能化应用" data-sec="40" data-cue="先界定酶学“变构”概念（效应物位点与活性位点空间分离），再以 6 组对照表排除单纯锌盐或普通大环的替代解释，并说明五处交叉带来的骨架力学传递机制。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">四、功能化应用 · 排除替代解释的对照实验</div>
+              <h2 class="slide-title">变构机制与六组关键对照实验</h2>
+            </div>
+            <div class="slide-header-meta">Marcos &amp; Leigh, <em>Science</em> 2016 <cite class="ref-tag" data-ref="8">[8]</cite></div>
+          </header>
+
+          <div class="slide-body layout-split-55">
+            <div class="matrix-wrap">
+              <table class="data-table-compact">
+                <thead>
+                  <tr>
+                    <th>实验组 / 对照组</th>
+                    <th>对 Br<sup>&minus;</sup> 结合常数（MeCN）</th>
+                    <th>催化表现</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-row-hi">
+                    <td><strong>[Zn<sub>5</sub>&middot;5<sub>1</sub>]<sup>10+</sup></strong>（激活态 ON）</td>
+                    <td><strong>(7.7 &plusmn; 2.0) &times; 10<sup>8</sup> M<sup>&minus;1</sup></strong></td>
+                    <td>两条催化路线开启</td>
+                  </tr>
+                  <tr class="is-row-hi">
+                    <td><strong>[Fe<sub>5</sub>&middot;5<sub>1</sub>]<sup>10+</sup></strong>（铁配位态）</td>
+                    <td><strong>~10<sup>10</sup> M<sup>&minus;1</sup></strong></td>
+                    <td>Br<sup>&minus;</sup> 亲和力更高</td>
+                  </tr>
+                  <tr>
+                    <td>自由 RCM 五叶结（休眠态 OFF）</td>
+                    <td>极弱（空腔松弛）</td>
+                    <td>活性很低（关闭）</td>
+                  </tr>
+                  <tr>
+                    <td>不打结单环 / 开链类似物 + 5 Zn<sup>2+</sup></td>
+                    <td>缺乏预组织五重口袋</td>
+                    <td>活性很低</td>
+                  </tr>
+                  <tr>
+                    <td>单独 Zn(OTf)<sub>2</sub> 锌盐</td>
+                    <td>无中心氢键受体</td>
+                    <td>几乎无加速</td>
+                  </tr>
+                  <tr>
+                    <td>ON 态 + 螯合剂脱除 Zn<sup>2+</sup></td>
+                    <td>恢复空腔松弛态</td>
+                    <td>开关可逆关闭</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="reading-prose" style="border-left:4px solid var(--accent-teal);">
+              <h3 class="plate-title">远端变构与骨架力学传递</h3>
+              <p><strong>变构</strong>指效应物在远离活性位点的位置结合，经构象变化调控活性位点性质。在此体系中，Zn<sup>2+</sup> 结合于外围联吡啶，而 Br<sup>&minus;</sup> 结合于中心结眼，两者在空间上完全分离。</p>
+              <p>对照组排除了单独锌盐和一般大环的贡献：只有<strong>拓扑打结</strong>与<strong>配位收缩</strong>同时成立时活性才出现。五处交叉将整条链连成联动网络，使外围配位信号能够传递到中心空腔，同时改变结眼尺寸与静电环境<cite class="ref-tag" data-ref="8">[8]</cite>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P28 · 功能化（二）：分子肌肉与编织材料（0:40）
+           ================================================================ -->
+      <section class="slide" data-slide="28" data-title="功能化（二）：分子肌肉与编织材料" data-section="四、功能化应用" data-sec="40" data-cue="概述单分子拓扑约束向宏观自由度放大的三类延伸：Cu(I)/Cu(II) 分子肌肉、脱铜后弹性提升约 10 倍的 COF-505、以及约 4 nm 厚的二维分子织物。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">四、功能化应用（二）· 将分子拓扑约束放大为宏观自由度</div>
+              <h2 class="slide-title">人工分子肌肉、三维编织框架与二维分子织物</h2>
+            </div>
+            <div class="slide-header-meta">文献 <cite class="ref-tag" data-ref="9">[9]</cite><cite class="ref-tag" data-ref="19">[19]</cite><cite class="ref-tag" data-ref="20">[20]</cite></div>
+          </header>
+
+          <div class="slide-body layout-single">
+            <div class="trio-grid">
+              <div class="trio-card">
+                <svg viewBox="0 0 280 110" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="人工分子肌肉伸缩示意">
+                  <line x1="36" y1="55" x2="244" y2="55" stroke="#134E9B" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="82" y="34" width="44" height="42" rx="18" fill="none" stroke="#C85A17" stroke-width="4"/>
+                  <rect x="154" y="34" width="44" height="42" rx="18" fill="none" stroke="#C85A17" stroke-width="4"/>
+                  <circle cx="104" cy="55" r="8" fill="#F59E0B" stroke="#78350F" stroke-width="1.5"/>
+                  <circle cx="176" cy="55" r="8" fill="#F59E0B" stroke="#78350F" stroke-width="1.5"/>
+                  <path d="M 118 22 L 162 22" stroke="#134E9B" stroke-width="1.8"/>
+                  <polygon points="166,22 158,18 158,26" fill="#134E9B"/>
+                  <polygon points="114,22 122,18 122,26" fill="#134E9B"/>
+                  <text x="140" y="96" font-size="12" font-weight="700" fill="#134E9B" text-anchor="middle">Cu(I) 4 配位 ⇌ Cu(II) 5 配位</text>
+                </svg>
+                <h3>人工分子肌肉</h3>
+                <p>利用 Cu(I)/Cu(II) 氧化还原切换改变配位数与几何，使索烃或轮烷组分相对位置发生可逆位移，将化学能转化为机械运动<cite class="ref-tag" data-ref="9">[9]</cite>。</p>
+                <div class="trio-stat">氧化还原驱动可逆伸缩</div>
+              </div>
+
+              <div class="trio-card is-copper">
+                <svg viewBox="0 0 280 110" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="COF-505 三维编织节点脱铜后有机链相对滑移示意">
+                  <!-- Thread 1 & 2 crossing smoothly through demetallated Cu(I) node -->
+                  <path d="M 28 24 C 78 24 102 48 140 48 C 178 48 202 72 252 72" fill="none" stroke="#C85A17" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M 28 72 C 78 72 102 48 140 48 C 178 48 202 24 252 24" fill="none" stroke="#F7F8FA" stroke-width="9.5"/>
+                  <path d="M 28 72 C 78 72 102 48 140 48 C 178 48 202 24 252 24" fill="none" stroke="#134E9B" stroke-width="5" stroke-linecap="round"/>
+                  <!-- Demetallated Cu(I) node cavity -->
+                  <circle cx="140" cy="48" r="11" fill="#FFFFFF" fill-opacity="0.92" stroke="#C85A17" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+                  <text x="140" y="51.5" font-size="9.5" font-weight="700" fill="#C85A17" text-anchor="middle">空位</text>
+                  <!-- Bidirectional slip arrows -->
+                  <line x1="126" y1="81" x2="154" y2="81" stroke="#52657A" stroke-width="1.6"/>
+                  <polygon points="158,81 151,77.5 151,84.5" fill="#52657A"/>
+                  <polygon points="122,81 129,77.5 129,84.5" fill="#52657A"/>
+                  <text x="140" y="101" font-size="12" font-weight="700" fill="#C85A17" text-anchor="middle">脱除 Cu(I) 后编织链可相对滑移</text>
+                </svg>
+                <h3>COF-505 三维编织框架</h3>
+                <p>Yaghi 以 Cu(I) 螺旋节点编织三维共价有机框架，脱除铜离子后节点处的链获得滑移自由度而不崩塌<cite class="ref-tag" data-ref="19">[19]</cite>。</p>
+                <div class="trio-stat" style="color:var(--accent-copper);">晶体弹性提高约 10 倍</div>
+              </div>
+
+              <div class="trio-card is-teal">
+                <svg viewBox="0 0 280 110" width="100%" style="background:var(--bg-paper); border:1px solid var(--rule-hairline); border-radius:3px;" role="img" aria-label="二维分子织物正交经纬交替平纹交织示意">
+                  <!-- Weft (horizontal teal threads) -->
+                  <line x1="36" y1="34" x2="244" y2="34" stroke="#0D7A6F" stroke-width="4.8" stroke-linecap="round"/>
+                  <line x1="36" y1="68" x2="244" y2="68" stroke="#0D7A6F" stroke-width="4.8" stroke-linecap="round"/>
+                  <!-- Warp (vertical indigo threads) -->
+                  <line x1="86" y1="14" x2="86" y2="86" stroke="#4B3FA8" stroke-width="4.8" stroke-linecap="round"/>
+                  <line x1="140" y1="14" x2="140" y2="86" stroke="#4B3FA8" stroke-width="4.8" stroke-linecap="round"/>
+                  <line x1="194" y1="14" x2="194" y2="86" stroke="#4B3FA8" stroke-width="4.8" stroke-linecap="round"/>
+                  <!-- True alternating plain-weave over-bridges:
+                       Row 1 (y=34): weft OVER col1(86), warp OVER col2(140), weft OVER col3(194)
+                       Row 2 (y=68): warp OVER col1(86), weft OVER col2(140), warp OVER col3(194) -->
+                  <line x1="74" y1="34" x2="98" y2="34" stroke="#F7F8FA" stroke-width="9"/>
+                  <line x1="74" y1="34" x2="98" y2="34" stroke="#0D7A6F" stroke-width="4.8" stroke-linecap="round"/>
+                  <line x1="140" y1="22" x2="140" y2="46" stroke="#F7F8FA" stroke-width="9"/>
+                  <line x1="140" y1="22" x2="140" y2="46" stroke="#4B3FA8" stroke-width="4.8" stroke-linecap="round"/>
+                  <line x1="182" y1="34" x2="206" y2="34" stroke="#F7F8FA" stroke-width="9"/>
+                  <line x1="182" y1="34" x2="206" y2="34" stroke="#0D7A6F" stroke-width="4.8" stroke-linecap="round"/>
+                  <line x1="86" y1="56" x2="86" y2="80" stroke="#F7F8FA" stroke-width="9"/>
+                  <line x1="86" y1="56" x2="86" y2="80" stroke="#4B3FA8" stroke-width="4.8" stroke-linecap="round"/>
+                  <line x1="128" y1="68" x2="152" y2="68" stroke="#F7F8FA" stroke-width="9"/>
+                  <line x1="128" y1="68" x2="152" y2="68" stroke="#0D7A6F" stroke-width="4.8" stroke-linecap="round"/>
+                  <line x1="194" y1="56" x2="194" y2="80" stroke="#F7F8FA" stroke-width="9"/>
+                  <line x1="194" y1="56" x2="194" y2="80" stroke="#4B3FA8" stroke-width="4.8" stroke-linecap="round"/>
+                  <text x="140" y="102" font-size="12" font-weight="700" fill="#0D7A6F" text-anchor="middle">经纬交替平纹编织（2D 分子织物）</text>
+                </svg>
+                <h3>二维分子织物</h3>
+                <p>Leigh 团队将经纬两向分子链在交叉节点处交织并共价缝合，所得片层的力学行为明显区别于未编织薄膜<cite class="ref-tag" data-ref="20">[20]</cite>。</p>
+                <div class="trio-stat" style="color:var(--accent-teal);">片层厚度约 4 nm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P29 · 五、总结与展望（0:35）
+           ================================================================ -->
+      <section class="slide" data-slide="29" data-title="总结与展望" data-section="五、总结" data-sec="35" data-cue="收束全篇：归纳几何、配体场与动力学三项条件的匹配，回顾 0.07% → 74% → 192 原子的分工细化，并客观指出当前在骨架普适性、手性控制与催化效率上的边界。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">五、总结与展望</div>
+              <h2 class="slide-title">三项配位条件的协同与当前边界</h2>
+            </div>
+            <div class="slide-header-meta">《高等配位化学》课程前沿汇报</div>
+          </header>
+
+          <div class="slide-body layout-single" style="gap:24px;">
+            <div class="trio-grid">
+              <div class="trio-card">
+                <h3>三项条件的匹配</h3>
+                <p>分子结的构筑依赖<strong>配位几何</strong>（角度）、<strong>配体场</strong>（刚性）与<strong>配位动力学</strong>（时序）三者协同，任一项失配都会导致低聚、动力学陷阱或消旋。</p>
+              </div>
+              <div class="trio-card is-copper">
+                <h3>分工的细化</h3>
+                <p>从 0.07% 统计穿环到 74% 关环复分解，再到 192 原子三股编织，核心进步在于时间上的分工：金属负责几何组织，共价反应负责永久闭合。</p>
+              </div>
+              <div class="trio-card is-teal">
+                <h3>当前边界与展望</h3>
+                <p>成功案例仍集中在少数配体骨架，手性绝对控制尚属个例，人工变构催化效率距天然酶仍有差距；未来需从经验试错走向可计算的设计规则。</p>
+              </div>
+            </div>
+
+            <div class="plate" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+              <div>
+                <div style="font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--ink-primary);">下一页列出四道课堂讨论题，欢迎一起交流</div>
+                <div style="font-size:15px; color:var(--ink-muted); margin-top:4px;">报告覆盖 1952–2024 年 27 篇核心文献，点击右侧可查看完整出处</div>
+              </div>
+              <div class="seg-group">
+                <button class="btn btn-primary" id="btnGoQuiz">进入课堂思考题</button>
+                <button class="btn" id="btnEndRefs">参考文献（[1]–[27]）</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           P30 · 课堂思考题（4 题 · 1:20）
+           ================================================================ -->
+      <section class="slide" data-slide="30" data-title="课堂思考题（4 题）" data-section="五、课堂讨论" data-sec="80" data-cue="逐题点击「展开答案」，每题留 10–15 秒讨论：四题依次对应模板热力学作用、Co(II)/Co(III) 动力学切换、点群与消旋路径区别、以及单核配位数差异。">
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-section-crumb">课堂讨论 · 思考题</div>
+              <h2 class="slide-title">四个配位化学思考题</h2>
+            </div>
+            <div class="seg-group">
+              <button class="btn btn-sm" id="btnToggleAllAnswers">全部展开答案</button>
+              <button class="btn btn-sm" id="btnRestartDeck">返回封面</button>
+            </div>
+          </header>
+
+          <div class="slide-body layout-single">
+            <div class="quiz-grid-2" id="quizList">
+              <article class="quiz-card">
+                <div class="quiz-head">
+                  <div>
+                    <div class="quiz-q-title">思考题 1 · 模板的热力学作用</div>
+                    <p class="quiz-q-text">纯有机长链随机穿环的产率不到千分之一（0.07%），加入金属离子模板后可提高三个数量级。如果只加入高效催化剂加快关环速率，能解决同样的问题吗？</p>
+                  </div>
+                  <button class="btn btn-sm quiz-toggle" type="button">展开答案</button>
+                </div>
+                <div class="quiz-answer">
+                  <strong>参考答案：</strong>不能。统计穿环产率极低，本质是热力学上的构象熵损失太大（长链穿进大环需要放弃大量自由度，&minus;T&Delta;S 很不利），而不是关环太慢。催化剂只能降低活化能，改不了穿环平衡；金属模板既把两条链固定在合适的交叉角度，又用配位成键放出的焓变（&Delta;H）补偿构象熵损失，才能把平衡拉向互锁前体一边。
+                </div>
+              </article>
+
+              <article class="quiz-card is-copper">
+                <div class="quiz-head">
+                  <div>
+                    <div class="quiz-q-title">思考题 2 · 活泼与惰性的取舍</div>
+                    <p class="quiz-q-text">构筑多交叉分子结时，前期需要配位键“容易断、方便纠错”，后期关环又希望骨架“足够硬、不易松动”。按配合物反应动力学，为什么把 Co(II) 氧化成 Co(III) 就能兼顾这两点？</p>
+                  </div>
+                  <button class="btn btn-sm quiz-toggle" type="button">展开答案</button>
+                </div>
+                <div class="quiz-answer">
+                  <strong>参考答案：</strong>高自旋 Co(II)（d<sup>7</sup>）有 2 个电子占在反键 e<sub>g</sub> 轨道上，金属–配体键较长、取代速率很快，适合前期反复试错找到正确的螺旋折叠；折好后再氧化成低自旋 Co(III)（d<sup>6</sup>），反键轨道清空、中心正电荷升至 +3，晶体场活化能大幅升高，配体解离速率下降好几个数量级，正好把已经折好的构型“冻住”，方便后续共价闭环。
+                </div>
+              </article>
+
+              <article class="quiz-card is-teal">
+                <div class="quiz-head">
+                  <div>
+                    <div class="quiz-q-title">思考题 3 · 对称性与消旋</div>
+                    <p class="quiz-q-text">三叶结与 [Co(en)<sub>3</sub>]<sup>3+</sup> 的点群同为 D<sub>3</sub>，为什么前者不能发生分子内消旋？博罗梅奥环是否具有手性？</p>
+                  </div>
+                  <button class="btn btn-sm quiz-toggle" type="button">展开答案</button>
+                </div>
+                <div class="quiz-answer">
+                  <strong>参考答案：</strong>点群只能说明分子“当前有没有手性”，不能决定“能不能翻成镜像”。[Co(en)<sub>3</sub>]<sup>3+</sup> 的三条双齿配体互相独立，不用断键，只要把上下两个三角面相对拧过一个重叠的三角棱柱过渡态（Bailar 扭转），就能从左手变成右手；但三叶结已经共价闭合成一整条环，想翻成镜像只能让链自己穿过自己，在三维空间里根本做不到。博罗梅奥环在溶液（T<sub>h</sub>）和晶体（S<sub>6</sub>）中都含有非正常旋转轴 S<sub>n</sub>，因此整体没有手性。
+                </div>
+              </article>
+
+              <article class="quiz-card" style="border-left-color:var(--accent-indigo);">
+                <div class="quiz-head">
+                  <div>
+                    <div class="quiz-q-title" style="color:var(--accent-indigo);">思考题 4 · 配位数与几何</div>
+                    <p class="quiz-q-text">构筑分子三叶结时，为什么 Cu(I) 需要串联 2 枚金属离子，而稀土 Lu(III) 只需 1 枚就能完成单链折叠？</p>
+                  </div>
+                  <button class="btn btn-sm quiz-toggle" type="button">展开答案</button>
+                </div>
+                <div class="quiz-answer">
+                  <strong>参考答案：</strong>核心差别在单个金属中心一次能配位多少个供体原子。Cu(I) 偏好 4 配位，单核最多固定 2 处交叉（刚好做 [2]索烃），要凑够三叶结的 3 处交叉必须串联 2 个 Cu(I)；而稀土 Lu(III) 离子半径大、偏好 9 配位（三冠三棱柱），一个中心就能同时抓稳同一条链上的 3 个三齿配位单元，靠单核即可把单链折出三次交叉。
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Optional Speaker Cue & Timer Drawer (Key N) -->
+    <aside class="speaker-drawer" id="speakerDrawer" aria-label="演讲提示与计时">
+      <div class="speaker-drawer-inner">
+        <div>
+          <strong style="color:#FFFFFF; margin-right:8px;">要点提示：</strong>
+          <span id="speakerCueText"></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+          <span class="speaker-time-badge" id="speakerPacingBadge">本页 0:35 ｜ 累计 00:35 / 21:40</span>
+          <span class="speaker-time-badge" id="liveClockBadge" style="background:rgba(13,122,111,0.35); color:#5EEAD4;">已讲 00:00</span>
+          <button class="btn btn-sm" id="btnToggleTimer" style="padding:5px 12px;">开始计时</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="deck-bar">
+      <div class="progress-line" id="progressLine" style="width: 3.3%;"></div>
+      <div class="bar-left">
+        <span class="slide-counter" id="slideCounter">01 / 30</span>
+        <span class="bar-slide-name" id="barSlideName">用金属离子给分子“打死结”</span>
+      </div>
+
+      <nav class="bar-center" id="slideDots" aria-label="幻灯片页码跳转"></nav>
+
+      <div class="bar-right">
+        <button class="nav-btn" id="btnPrev">上一页</button>
+        <button class="nav-btn" id="btnNext">下一页</button>
+        <button class="nav-btn" id="btnSpeaker" title="快捷键 N：要点提示与计时">提示</button>
+        <button class="nav-btn" id="btnOverview" title="快捷键 G">目录</button>
+        <button class="nav-btn" id="btnRefs" title="全部 27 篇文献">文献</button>
+        <button class="nav-btn" id="btnFullscreen" title="快捷键 F">全屏</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Overview Modal -->
+  <div class="modal-backdrop" id="overviewModal" role="dialog" aria-modal="true" aria-label="30 页目录总览">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>30 页目录总览（按讲稿与报告顺序 · 按 G 开关）</h3>
+        <button class="btn btn-sm" id="btnCloseOverview">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="overview-grid" id="overviewGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- References Modal -->
+  <div class="modal-backdrop" id="refsModal" role="dialog" aria-modal="true" aria-label="参考文献详情">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>核心参考文献（[1]–[27]）</h3>
+        <button class="btn btn-sm" id="btnCloseRefs">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="ref-modal-list" id="refsModalList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="topology3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
