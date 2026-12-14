@@ -2,7 +2,7 @@
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/alkali210/XMU-ChemLearning?style=for-the-badge)
 ![Static Badge](https://img.shields.io/badge/Git_LFS-102_MiB-green?style=for-the-badge)
-![Static Badge](https://img.shields.io/badge/File_count-1,944-violet?style=for-the-badge)
+![Static Badge](https://img.shields.io/badge/File_count-2,036-violet?style=for-the-badge)
 ![GitHub Closed Pull Requests](https://img.shields.io/github/issues-pr-closed/alkali210/xmu-chemlearning?style=for-the-badge)
 
 整理了在 xmu 化院的学习资料，如果有侵权内容请联系我删除
@@ -25,8 +25,6 @@ XMU 2022 级软件工程课程资料整理 [YUK1PEDIA/XMU-SE](https://github.com
 数字化教学平台浏览器文件下载扩展  [XMUFD Inline](https://chromewebstore.google.com/detail/xmufd-inline/imannochailfofibofphcpmlddlbbhao)
 
 厦门大学攻略大全 [XMU-Helper/home](https://github.com/XMU-Helper/home)
-
-资料共享平台 [鹭岛书阁](https://xmu.vintces.icu/)
 
 🦐兵资料库 (QQ群) `389898216`
 
@@ -114,7 +112,8 @@ XMU 2022 级软件工程课程资料整理 [YUK1PEDIA/XMU-SE](https://github.com
 │   │   └── 半分法
 │   ├── 电化学能源
 │   ├── 马原
-│   │   └── 实践
+│   │   ├── 实践1
+│   │   └── 实践2
 │   └── 高分子化学作业答案
 ├── 大二第1学期
 │   ├── C程序设计基础
@@ -170,9 +169,12 @@ XMU 2022 级软件工程课程资料整理 [YUK1PEDIA/XMU-SE](https://github.com
 ├── 研究生课
 │   ├── 固体表面化学
 │   ├── 电极过程动力学
+│   ├── 高等仪器分析
+│   │   └── 3
 │   └── 高等配位化学
-│       ├── ai总结
+│       ├── pre
 │       ├── 小测
+│       ├── 期末
 │       └── 课件
 └── 院选课
     ├── 分子材料
@@ -190,6 +192,7 @@ XMU 2022 级软件工程课程资料整理 [YUK1PEDIA/XMU-SE](https://github.com
     │   ├── 1_线性表
     │   └── 课件
     └── 能源材料基础
+
 ```
 
 </details>
