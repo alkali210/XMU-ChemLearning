@@ -1,7 +1,7 @@
 # XMU-ChemLearning
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/alkali210/XMU-ChemLearning?style=for-the-badge)
-![Static Badge](https://img.shields.io/badge/File_count-2,053-violet?style=for-the-badge)
+![Static Badge](https://img.shields.io/badge/File_count-2,068-violet?style=for-the-badge)
 ![GitHub Closed Pull Requests](https://img.shields.io/github/issues-pr-closed/alkali210/xmu-chemlearning?style=for-the-badge)
 
 整理了在 xmu 化院的学习资料，如果有侵权内容请联系我删除
