@@ -1,7 +1,8 @@
 # XMU-ChemLearning
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/alkali210/XMU-ChemLearning?style=for-the-badge)
-![Static Badge](https://img.shields.io/badge/File_count-2,068-violet?style=for-the-badge)
+![Static Badge](https://img.shields.io/badge/Releases-4.77GiB-green?style=for-the-badge)
+![Static Badge](https://img.shields.io/badge/File_count-2,114-violet?style=for-the-badge)
 ![GitHub Closed Pull Requests](https://img.shields.io/github/issues-pr-closed/alkali210/xmu-chemlearning?style=for-the-badge)
 
 整理了在 xmu 化院的学习资料，如果有侵权内容请联系我删除
@@ -57,6 +58,7 @@ XMU 2022 级软件工程课程资料整理 [YUK1PEDIA/XMU-SE](https://github.com
 │   │   ├── 大物试题
 │   │   ├── 期末
 │   │   └── 试卷（期中
+│   ├── 微生物学
 │   ├── 无机化学
 │   ├── 有机化学
 │   │   ├── ppt
@@ -66,6 +68,7 @@ XMU 2022 级软件工程课程资料整理 [YUK1PEDIA/XMU-SE](https://github.com
 │   │   └── 试卷真题
 │   ├── 概率统计II
 │   ├── 概率统计I期末
+│   ├── 生物化学
 │   └── 课程表
 ├── 大一第1学期
 │   ├── 中心科学实验I
