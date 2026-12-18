@@ -1,8 +1,7 @@
 # XMU-ChemLearning
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/alkali210/XMU-ChemLearning?style=for-the-badge)
-![Static Badge](https://img.shields.io/badge/Git_LFS-102_MiB-green?style=for-the-badge)
-![Static Badge](https://img.shields.io/badge/File_count-2,036-violet?style=for-the-badge)
+![Static Badge](https://img.shields.io/badge/File_count-2,053-violet?style=for-the-badge)
 ![GitHub Closed Pull Requests](https://img.shields.io/github/issues-pr-closed/alkali210/xmu-chemlearning?style=for-the-badge)
 
 整理了在 xmu 化院的学习资料，如果有侵权内容请联系我删除
@@ -113,7 +112,8 @@ XMU 2022 级软件工程课程资料整理 [YUK1PEDIA/XMU-SE](https://github.com
 │   ├── 电化学能源
 │   ├── 马原
 │   │   ├── 实践1
-│   │   └── 实践2
+│   │   ├── 实践2
+│   │   └── 马克思主义原理
 │   └── 高分子化学作业答案
 ├── 大二第1学期
 │   ├── C程序设计基础
@@ -192,7 +192,6 @@ XMU 2022 级软件工程课程资料整理 [YUK1PEDIA/XMU-SE](https://github.com
     │   ├── 1_线性表
     │   └── 课件
     └── 能源材料基础
-
 ```
 
 </details>
