@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马克思主义基本原理 · 2026-2027(1) 期末复习工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%238F1D21'/%3E%3Ctext x='16' y='23' font-size='19' font-family='serif' font-weight='700' fill='white' text-anchor='middle'%3E%E9%A9%AC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Drawer Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation & Syllabus Rail -->
+    <aside class="sidebar" id="sidebar" aria-label="复习导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">马</div>
+        <div class="brand-text">
+          <div class="brand-title">马原期末复习</div>
+          <div class="brand-sub">2026-2027(1) · 2023版教材校准</div>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="关闭导航">✕</button>
+      </div>
+
+      <nav class="nav-modes" aria-label="学习模式">
+        <button class="nav-item is-active" data-view="overview">
+          <span class="nav-dot"></span>
+          <span>复习总览</span>
+        </button>
+        <button class="nav-item" data-view="cloze">
+          <span class="nav-dot"></span>
+          <span>教材要点默写</span>
+          <span class="nav-badge" id="navBadgeCloze">0/58</span>
+        </button>
+        <button class="nav-item" data-view="objective">
+          <span class="nav-dot"></span>
+          <span>客观题刷题</span>
+          <span class="nav-badge" id="navBadgeObj">0</span>
+        </button>
+        <button class="nav-item" data-view="subjective">
+          <span class="nav-dot"></span>
+          <span>主观大题演练</span>
+          <span class="nav-badge" id="navBadgeSub">0/24</span>
+        </button>
+        <button class="nav-item" data-view="exams">
+          <span class="nav-dot"></span>
+          <span>往年真题与模考</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="syllabus-rail">
+        <div class="rail-heading">哲学部分（专题 1–10）</div>
+        <div class="rail-list" id="railPhil"></div>
+        <div class="rail-heading">政治经济学（专题 11–13）</div>
+        <div class="rail-list" id="railEcon"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="subtle-btn" id="openWrongBookBtn">错题本 (<span id="wrongCountSidebar">0</span>)</button>
+        <button class="subtle-btn" id="toggleThemeBtn" aria-label="切换深浅色主题">夜间护眼</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="openSidebarBtn" aria-label="打开导航">☰</button>
+          <div class="topbar-crumb" id="topbarCrumb">复习总览</div>
+        </div>
+        <div class="topbar-right">
+          <span class="authority-pill" title="所有知识点、默写原话与勘误均以《马克思主义基本原理（2023年版）》教材为准">以2023版教材为准</span>
+          <button class="topbar-action" id="quickMockBtn">开始全真模拟</button>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace" tabindex="-1">
+        <!-- Dynamic view rendered by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data Modules (works offline via file:// without CORS) -->
+  <script src="data/topics.js"></script>
+  <script src="data/objective.js"></script>
+  <script src="data/subjective.js"></script>
+  <script src="data/pastPapers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

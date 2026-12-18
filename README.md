@@ -1,8 +1,8 @@
 # XMU-ChemLearning
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/alkali210/XMU-ChemLearning?style=for-the-badge)
-![Static Badge](https://img.shields.io/badge/Releases-4.77GiB-green?style=for-the-badge)
-![Static Badge](https://img.shields.io/badge/File_count-2,114-violet?style=for-the-badge)
+![Static Badge](https://img.shields.io/badge/Releases_size-4.8GiB-green?style=for-the-badge)
+![Static Badge](https://img.shields.io/badge/File_count-2,123-violet?style=for-the-badge)
 ![GitHub Closed Pull Requests](https://img.shields.io/github/issues-pr-closed/alkali210/xmu-chemlearning?style=for-the-badge)
 
 整理了在厦门大学化院的学习资料，希望对你有所帮助。
@@ -129,6 +129,7 @@ XMU 2022 级软件工程课程资料整理 [YUK1PEDIA/XMU-SE](https://github.com
 │   ├── 马原
 │   │   ├── 实践1
 │   │   ├── 实践2
+│   │   ├── 期末复习_2026-2027
 │   │   └── 马克思主义原理
 │   └── 高分子化学作业答案
 ├── 大二第1学期
