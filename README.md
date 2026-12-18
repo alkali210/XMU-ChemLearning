@@ -5,16 +5,29 @@
 ![Static Badge](https://img.shields.io/badge/File_count-2,114-violet?style=for-the-badge)
 ![GitHub Closed Pull Requests](https://img.shields.io/github/issues-pr-closed/alkali210/xmu-chemlearning?style=for-the-badge)
 
-整理了在 xmu 化院的学习资料，如果有侵权内容请联系我删除
-
-希望对你有所帮助，也欢迎提交 PR 补充资料
+整理了在厦门大学化院的学习资料，希望对你有所帮助。
 
 ## 使用说明
 
-- 由于 `.git` 目录较大，在 `clone` 时建议使用 `--depth 1` 来跳过对之前版本的追踪，节省时间和空间，也可以直接下载 zip 或者单文件。
-- 仓库目前主要依据学期分类，`extras` 目录下是不太好归类到具体学期和课程的内容，比较杂乱，建议配合搜索使用。
+- 由于仓库较大，在 `clone` 时建议使用 `--depth 1` 节省时间和空间，也可以直接下载 zip 或者单文件。
+- 仓库目前主要依据 "学期/课程" 分类，`extras` 目录下是不太好归类到具体学期和课程的内容，比较杂乱，建议配合搜索使用。
 
-## 相关链接推荐
+## 贡献指南
+
+欢迎添加/更新资料、整理目录等各种形式的贡献：
+
+1. Fork 本仓库
+2. 可以直接在 GitHub 网页上进行更改，但如果数量较多建议通过 git：
+   1. 克隆仓库到本地：`git clone --depth 1 {Fork仓库链接}.git`
+   2. 创建一个新分支：`git checkout -b {分支名}` （跳过这一步直接在 main 上更改也没问题）
+   3. 进行你的更改
+   4. 提交更改：`git commit -m '...'`
+   5. 推送：`git push origin {分支名}`
+3. 打开仓库页面，点击 "Compare & Pull request"
+
+如果添加的文件超出了大小限制，可以直接放一个带有网盘链接的文本文档，或者把链接放在 PR 里，我会传到 release。
+
+## 相关链接
 
 厦门大学信息学院 23 级课程资料收集 [sunshine-sutingjun/XMU-CS23-Learning-Resources](https://github.com/sunshine-sutingjun/XMU-CS23-Learning-Resources)
 
